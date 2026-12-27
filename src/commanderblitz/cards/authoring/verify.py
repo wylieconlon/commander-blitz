@@ -35,7 +35,7 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from commanderblitz.engine.actions import PendingDecision
-from commanderblitz.engine.carddef import CardDef, Cost
+from commanderblitz.engine.carddef import Ability, CardDef, Cost
 from commanderblitz.engine.characteristics import chars
 from commanderblitz.engine.effects.context import EffectContext
 from commanderblitz.engine.effects.selectors import matches
@@ -52,7 +52,7 @@ from ..loader import compile_card
 from ..loader.linking import link_faces, validate_token_references
 from ..loader.vocabulary import KNOWN_KEYWORDS, normalize_keyword
 from ..loader.walk import _walk_effect_specs
-from ..proxy import CardFacts, lift_keywords
+from ..proxy import MANA_TAIL, CardFacts, lift_keywords
 from ..proxy import _residual as proxy_residual
 from ..registry import CardRegistry
 from ..schema import CardModel
@@ -2608,6 +2608,58 @@ def _claims_numbered_line(card: CardDef, stripped: str, word: str, n: int) -> bo
 _ABILITY_WORD_PREFIX = re.compile(r"^[A-Z][^—.:]{0,40}? — ")
 
 
+def _drops_mana_tail(ability: Ability, line: str) -> bool:
+    """Whether a mana ability does nothing with the sentence after its mana.
+
+    "{T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells." (Mishra's
+    Workshop) is one line, so an ability that only adds the mana quotes the whole
+    of it and used to claim the whole of it. The sentence is a condition, a
+    restriction, a rider on the mana, or one more effect, and an ability with
+    none of those has dropped it.
+    """
+    if not ability.is_mana_ability:
+        return False
+    tail = MANA_TAIL.search(re.sub(r"\([^()]*\)", "", line).strip())
+    if tail is None or not re.search(r"[A-Za-z]", tail.group("tail")):
+        return False
+    if (
+        ability.activation_condition is not None
+        or ability.mana_restriction is not None
+        or ability.mana_grant is not None
+        or ability.mana_spent_trigger is not None
+        or ability.mana_uncounterable
+        or ability.once_each_turn
+    ):
+        return False
+    produce = ("add_mana", "choose_mode")
+    return all(
+        effect.get("op") in produce and not set(effect) - {"op", "mana", "modes"}
+        for effect in _walk_effect_specs(ability.effects)
+    )
+
+
+_UNTIL_IT_LEAVES = re.compile(r"\buntil [^.]*\bleaves the battlefield\b", re.I)
+
+
+def _never_returns(card: CardDef, ability: Ability, line: str) -> bool:
+    """Whether an "until this leaves the battlefield" has no way back.
+
+    Banishing Light is two abilities in the DSL: the one that exiles, marked
+    ``until_leaves``, and a `leaves_battlefield` trigger that returns the card.
+    With either one missing, the exile is permanent.
+    """
+    if _UNTIL_IT_LEAVES.search(line) is None:
+        return False
+    marked = {"exile", "phase_out"}
+    away = [e for e in _walk_effect_specs(ability.effects) if e.get("op") in marked]
+    if not away:
+        return False
+    return not all(e.get("until_leaves") or e.get("link") for e in away) or not any(
+        other.trigger is not None and other.trigger.event == "leaves_battlefield"
+        for other in card.abilities
+    )
+
+
 def _covered(card: CardDef, line: str) -> bool:
     """Whether an ability on the card claims this printed line.
 
@@ -3177,6 +3229,8 @@ def _covered(card: CardDef, line: str) -> bool:
     for ability in () if copy_sentence else card.abilities:
         claimed = (ability.text or "").strip().rstrip(".")
         if not claimed:
+            continue
+        if _drops_mana_tail(ability, line) or _never_returns(card, ability, line):
             continue
         if claimed == stripped or claimed in line or stripped in claimed:
             return True

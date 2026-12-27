@@ -1316,7 +1316,7 @@
       "abilities": [
         {
           "kind": "triggered",
-          "text": "When this enters, exile target nonland permanent an opponent controls.",
+          "text": "When this creature enters, exile target nonland permanent an opponent controls and all other nonland permanents that player controls with the same name as that permanent until this creature leaves the battlefield.",
           "trigger": {
             "event": "self_enters",
             "source": "self"
@@ -1332,15 +1332,55 @@
                   "Land"
                 ]
               },
-              "count": 1,
-              "optional": true
+              "count": 1
             }
           ],
           "effects": [
             {
+              "op": "snapshot",
+              "target": "t1",
+              "as": "victim"
+            },
+            {
               "op": "exile",
               "objects": {
                 "target": "t1"
+              },
+              "until_leaves": true
+            },
+            {
+              "op": "exile",
+              "objects": {
+                "zone": "battlefield",
+                "controller": {
+                  "controller_of": "victim"
+                },
+                "not_types": [
+                  "Land"
+                ],
+                "count": "all",
+                "exclude_binding": "victim",
+                "shares_a_name_with": "victim"
+              },
+              "until_leaves": true
+            }
+          ]
+        },
+        {
+          "kind": "triggered",
+          "text": "When this creature enters, exile target nonland permanent an opponent controls and all other nonland permanents that player controls with the same name as that permanent until this creature leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
+          },
+          "effects": [
+            {
+              "op": "put_onto_battlefield",
+              "controller": "owner",
+              "objects": {
+                "zone": "exile",
+                "controller": "any",
+                "exiled_with": "self"
               }
             }
           ]
@@ -1800,7 +1840,7 @@
       "abilities": [
         {
           "kind": "triggered",
-          "text": "When this enters, exile target nonland permanent an opponent controls.",
+          "text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
           "trigger": {
             "event": "self_enters",
             "source": "self"
@@ -1816,8 +1856,7 @@
                   "Land"
                 ]
               },
-              "count": 1,
-              "optional": true
+              "count": 1
             }
           ],
           "effects": [
@@ -1825,6 +1864,26 @@
               "op": "exile",
               "objects": {
                 "target": "t1"
+              },
+              "until_leaves": true
+            }
+          ]
+        },
+        {
+          "kind": "triggered",
+          "text": "When this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
+          },
+          "effects": [
+            {
+              "op": "put_onto_battlefield",
+              "controller": "owner",
+              "objects": {
+                "zone": "exile",
+                "controller": "any",
+                "exiled_with": "self"
               }
             }
           ]

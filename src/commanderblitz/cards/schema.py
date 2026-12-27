@@ -867,8 +867,10 @@ class AbilityModel(BaseModel):
     #: is the printed "creature spell" half and narrows **who is given the
     #: keyword**, which is what separates it from ``mana_restriction``: that one
     #: narrows what the mana may be spent on at all, and Arena's mana pays for
-    #: anything. Omitted, every spell paid for with this mana is granted the
-    #: keywords. The duration is always until end of turn, the only one printed.
+    #: anything. ``spell_subtypes`` narrows it further, to Carnelian Orb of
+    #: Dragonkind's "**Dragon** creature spell". With neither, every spell paid
+    #: for with this mana is granted the keywords. The duration is always until
+    #: end of turn, the only one printed.
     #:
     #: Only meaningful beside ``is_mana_ability``, and the loader refuses it
     #: anywhere else.

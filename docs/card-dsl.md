@@ -2402,6 +2402,7 @@ Anywhere a number is expected -- the leaf list is
 { "life_lost_this_turn": "each_opponent" }      // spectacle; damage counts towards it
 { "max_life_lost_this_turn": "each_player" }    // "a player lost N or more life"; ONE player's total
 { "life_gained_this_turn": "you" }              // "if you gained life this turn"; lifelink counts
+{ "lands_played_this_turn": "you" }             // River of Tears; a land PUT onto the battlefield doesn't count
 { "counters_put_this_turn": { "player": "you",  // "if you put a counter on a creature this turn";
     "types": ["Creature"] } }                   //   who PUT them (122.6a), enters-with counts (122.6)
 { "counters_put_this_turn": { "player": "all",  // "if a counter was put on Wakka this turn";

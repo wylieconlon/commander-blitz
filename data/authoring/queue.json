@@ -8496,7 +8496,7 @@
       "name": "Ancient Tomb",
       "reason": "",
       "scryfall_id": "2c8b3180-6e29-484a-95f1-3e75af2766d3",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -8516,7 +8516,7 @@
       "name": "Ancient Ziggurat",
       "reason": "",
       "scryfall_id": "136f1e4e-ca24-45cb-a39c-4dd159bb1488",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -9436,8 +9436,8 @@
       "name": "Animal Attendant",
       "reason": "",
       "scryfall_id": "a3e6ff4d-bf7d-488f-a02f-f40e7f8761ca",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Animal Boneyard": {
@@ -17016,7 +17016,7 @@
       "name": "Automated Artificer",
       "reason": "",
       "scryfall_id": "b8c30ffb-b4f5-40b0-87b8-800a42bded2b",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -23046,7 +23046,7 @@
       "name": "Beastcaller Savant",
       "reason": "",
       "scryfall_id": "cca9f5da-986c-43ab-a2ec-efb8b098c17c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -33556,7 +33556,7 @@
       "name": "Brass Infiniscope",
       "reason": "",
       "scryfall_id": "549f89a5-1558-4ce5-a579-329e89eeb8aa",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -40486,7 +40486,7 @@
       "name": "Carnelian Orb of Dragonkind",
       "reason": "",
       "scryfall_id": "6db2741d-2722-4eb7-b09d-0d81649c7ca2",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -82776,7 +82776,7 @@
       "name": "Elves of Deep Shadow",
       "reason": "",
       "scryfall_id": "90438697-02be-4bb4-8ef3-8536c4fb0446",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -110646,7 +110646,7 @@
       "name": "Gilanra, Caller of Wirewood",
       "reason": "",
       "scryfall_id": "745d297d-4bb4-40cf-bb9c-99dac04e5069",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -121536,7 +121536,7 @@
       "name": "Guidelight Optimizer",
       "reason": "",
       "scryfall_id": "e9fc07dd-05b1-49ed-a3ee-46c31b8e0a3d",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -135636,7 +135636,7 @@
       "name": "Ilysian Caryatid",
       "reason": "",
       "scryfall_id": "3db65137-c9d6-4352-b7a0-f3968b167233",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -142516,7 +142516,7 @@
       "name": "Ixalli's Lorekeeper",
       "reason": "",
       "scryfall_id": "4bc94ded-458d-4458-9c0b-136d825b885d",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -143296,8 +143296,8 @@
       "name": "Jade Orb of Dragonkind",
       "reason": "",
       "scryfall_id": "1b32bae4-65e4-4bdb-8bc5-b98a5aac1568",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Jade Seedstones // Jadeheart Attendant": {
@@ -156286,7 +156286,7 @@
       "name": "Lapis Orb of Dragonkind",
       "reason": "",
       "scryfall_id": "26ed684b-e3a1-421d-8cfd-c5eee673a3a1",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -157616,7 +157616,7 @@
       "name": "Leafkin Druid",
       "reason": "",
       "scryfall_id": "ad86f40b-0d8d-4186-9a43-b0f0f2542280",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -177896,7 +177896,7 @@
       "name": "Mishra's Workshop",
       "reason": "",
       "scryfall_id": "135de5c7-6ac9-4b68-8f1a-97f120a4b125",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -182366,7 +182366,7 @@
       "name": "Mox Jasper",
       "reason": "",
       "scryfall_id": "2c0372d8-362d-486e-96c0-5738427a1087",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -192106,7 +192106,7 @@
       "name": "Oaken Siren",
       "reason": "",
       "scryfall_id": "d7731ef5-da74-4436-8ee7-01c065cbefae",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -194486,7 +194486,7 @@
       "name": "Omen Hawker",
       "reason": "",
       "scryfall_id": "d0749c3c-e3f7-4c96-8c5b-4fd2401544c4",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -204916,7 +204916,7 @@
       "name": "Pillar of the Paruns",
       "reason": "",
       "scryfall_id": "c739bac5-0fa1-4ae9-9eea-611aa3f0fbd5",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -210116,7 +210116,7 @@
       "name": "Pristine Talisman",
       "reason": "",
       "scryfall_id": "78117d34-0325-4e80-8bcd-2b2be557c81c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -213316,7 +213316,7 @@
       "name": "Pyromancer's Goggles",
       "reason": "",
       "scryfall_id": "f340d8a4-196a-4433-807c-b7124e96e44f",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -216186,7 +216186,7 @@
       "name": "Rainbow Vale",
       "reason": "",
       "scryfall_id": "c1b138e1-f8fc-435c-9aed-98004768479c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -218346,7 +218346,7 @@
       "name": "Raucous Audience",
       "reason": "",
       "scryfall_id": "ccd03ec3-0fae-48b2-9f04-9c57d2f94267",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -228206,7 +228206,7 @@
       "name": "River of Tears",
       "reason": "",
       "scryfall_id": "67b626cc-1c12-4059-afa5-e5a1221ea1ba",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -237436,7 +237436,7 @@
       "name": "Scaled Nurturer",
       "reason": "",
       "scryfall_id": "da3a03ad-24f7-47f8-b3b3-18b43c9e47be",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -256956,8 +256956,8 @@
       "name": "Solar Array",
       "reason": "",
       "scryfall_id": "03c45b66-ddc7-43f8-95d0-fe2ad743b3a4",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Solar Blast": {
@@ -303436,7 +303436,7 @@
       "name": "Urza's Mine",
       "reason": "",
       "scryfall_id": "32dbc719-d8aa-47ff-b7ea-20adadc99ec7",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -303456,7 +303456,7 @@
       "name": "Urza's Power Plant",
       "reason": "",
       "scryfall_id": "5e5786d5-355d-454c-b09b-e307a7a324d4",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -303526,7 +303526,7 @@
       "name": "Urza's Tower",
       "reason": "",
       "scryfall_id": "7693a698-65be-4d85-8b9d-c02c1596b99d",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },

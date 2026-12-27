@@ -3035,6 +3035,11 @@ def pay_mana(
         for grant in spent.grants:
             if grant.spell_types and not (set(grant.spell_types) & chars(state, obj.oid).types):
                 continue
+            # "…on a **Dragon** creature spell" -- Carnelian Orb of Dragonkind.
+            if grant.spell_subtypes and not (
+                set(grant.spell_subtypes) & chars(state, obj.oid).subtypes
+            ):
+                continue
             # "…to cast **your commander**" -- Opal Palace. A commander the
             # payer owns, asked of the spell as it is paid for, as above.
             if grant.commander_only and not (obj.is_commander and obj.owner == pid):

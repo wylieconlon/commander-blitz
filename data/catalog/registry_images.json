@@ -839,10 +839,6 @@
     "artist": "Uzuri",
     "scryfall_id": "02b70ca0-a20f-467e-8db5-98e948d9759f"
   },
-  "animal_attendant": {
-    "artist": "Phima",
-    "scryfall_id": "a3e6ff4d-bf7d-488f-a02f-f40e7f8761ca"
-  },
   "animal_friend": {
     "artist": "Maxim Kostin",
     "scryfall_id": "66faa677-14d5-4a4e-8587-c777f5b55869"
@@ -11742,10 +11738,6 @@
     "artist": "Izzy",
     "scryfall_id": "c7c721a5-9fcf-42dc-9b6d-a50cdca839ac"
   },
-  "jade_orb_of_dragonkind": {
-    "artist": "Olena Richards",
-    "scryfall_id": "1b32bae4-65e4-4bdb-8bc5-b98a5aac1568"
-  },
   "jagwasp_swarm": {
     "artist": "Austin Hsu",
     "scryfall_id": "bd4e933b-de65-4089-877f-c598004b8e7e"
@@ -21181,10 +21173,6 @@
   "sol_ring": {
     "artist": "Hector Ortiz",
     "scryfall_id": "fc817e07-c1f3-469f-9cf7-0945dea7400f"
-  },
-  "solar_array": {
-    "artist": "Sergey Glushakov",
-    "scryfall_id": "03c45b66-ddc7-43f8-95d0-fe2ad743b3a4"
   },
   "solar_transformer": {
     "artist": "Mike Bierek",

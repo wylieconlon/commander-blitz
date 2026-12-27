@@ -977,8 +977,10 @@ free.
 `spell_types` narrows **who is given the keyword**, which is what separates this
 from `mana_restriction`: that one narrows what the mana may be spent on at all,
 and Arena's mana pays for anything — only a creature spell is given anything
-back. Omitted, every spell paid for with the mana is granted the keywords. The
-duration is always until end of turn, the only one printed on this shape; a
+back. `spell_subtypes` narrows it further: Carnelian Orb of Dragonkind's "a
+Dragon creature spell" is `"spell_types": ["Creature"], "spell_subtypes":
+["Dragon"]`. With neither, every spell paid for with the mana is granted the
+keywords. The duration is always until end of turn, the only one printed on this shape; a
 grant with no duration is riot's, which is `granted_keywords` and a different
 slot. Keyword and type names are checked at load time, because a rider matching
 nothing reads on the board as a land whose second ability is strictly worse than

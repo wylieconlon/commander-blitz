@@ -699,23 +699,33 @@
       "abilities": [
         {
           "kind": "triggered",
-          "text": "Whenever a creature you control dies, each opponent sacrifices a creature.",
+          "text": "Whenever a creature you control dies, each opponent sacrifices a creature of their choice.",
           "trigger": {
             "event": "creature_dies",
             "controller": "you"
           },
           "effects": [
             {
-              "op": "sacrifice",
-              "objects": {
-                "zone": "battlefield",
-                "controller": "opponent",
-                "types": [
-                  "Creature"
-                ],
-                "count": 1,
-                "chooser": "controller"
-              }
+              "op": "for_each_player",
+              "players": "each_opponent",
+              "effects": [
+                {
+                  "op": "sacrifice",
+                  "objects": {
+                    "zone": "battlefield",
+                    "controller": {
+                      "binding": "each_player"
+                    },
+                    "types": [
+                      "Creature"
+                    ],
+                    "count": 1,
+                    "chooser": {
+                      "binding": "each_player"
+                    }
+                  }
+                }
+              ]
             }
           ]
         }

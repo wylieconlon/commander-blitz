@@ -742,6 +742,7 @@ VALUES: dict[str, Entry] = {
     "fraction": ("A value divided by a literal `divisor` of 3 or more, rounded `up` or `down` (a third, a tenth).", None),
     "lands_you_control": ("Lands the player controls.", None),
     "life_gained_this_turn": ("Life the player gained this turn.", H_LEDGER),
+    "lands_played_this_turn": ("Lands the player played this turn.", H_LEDGER),
     "counters_put_this_turn": ("Counters the player put on permanents this turn, by recipient types, kind or one recipient (`on`).", H_LEDGER),
     "life_lost_this_turn": ("Life the player lost this turn (spectacle).", H_LEDGER),
     "life_of": ("A player's life total (summed over a plural spec).", None),

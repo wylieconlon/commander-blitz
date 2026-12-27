@@ -1460,6 +1460,10 @@ def run_armed_delays(state: GameState) -> Generator[Any, list[int]]:
             source_oid=delayed.source_oid,
             targets={},
             bindings=dict(delayed.bindings),
+            # The X of the spell that fired it, where the event carried one:
+            # "When you next cast a spell with {X} in its mana cost this turn,
+            # …gain half X life" (Brass Infiniscope).
+            x=int(delayed.bindings.get("x", 0) or 0),
             source_name=delayed.description,
         )
         yield from execute(ctx, list(delayed.effects))

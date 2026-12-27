@@ -274,6 +274,10 @@ VALUE_KEYS = frozenset(
         # "…if you gained life this turn" -- Witch of the Moors. The gain twin
         # of the line above; "did it happen" is a `cmp` against 0.
         "life_gained_this_turn",
+        # "If you played a land this turn, add {B} instead" -- River of Tears.
+        # Land plays, not lands that entered: one a spell put onto the
+        # battlefield was not played (305.4).
+        "lands_played_this_turn",
         # "…if you put a counter on a creature this turn" -- Lasting Tarfire.
         # Counters the player put (122.6a), optionally only on permanents of
         # some types, of one kind, or on one object (`on`, an object reference:
@@ -987,6 +991,15 @@ def evaluate_value(ctx: EffectContext, expr: Any) -> int:
     if "life_gained_this_turn" in expr:
         pids = _players(ctx, expr["life_gained_this_turn"])
         return sum(ledger.life_gained.get(p, 0) for p in pids)
+    if "lands_played_this_turn" in expr:
+        # `PlayerState.lands_played` is reset as that player's own turn starts,
+        # and a land can only be played on it (305.3). On any other turn it
+        # still holds the last one's count, which is not this turn's.
+        return sum(
+            ctx.state.players[p].lands_played
+            for p in _players(ctx, expr["lands_played_this_turn"])
+            if p == ctx.state.active_player
+        )
     if "counters_put_this_turn" in expr:
         # Every placement is remembered with the recipient's types as the
         # counter arrived, so a creature that has since died, or lost the

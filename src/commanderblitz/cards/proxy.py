@@ -574,7 +574,7 @@ def _mana_ability(facts: CardFacts, types: list[str]) -> tuple[list[dict], list[
 
 #: Everything after the ``Add ...`` sentence on a mana line.  A painland prints
 #: its drawback there rather than as a line of its own.
-_MANA_TAIL = re.compile(r":\s*Add\s+[^.]+\.\s*(?P<tail>.+)$", re.I)
+MANA_TAIL = re.compile(r":\s*Add\s+[^.]+\.\s*(?P<tail>.+)$", re.I)
 
 #: "Battlefield Forge deals 1 damage to you." -- the one rider shape worth
 #: reading, and by a distance the most common (34 cards in the catalog).  The
@@ -618,7 +618,7 @@ def _mana_rider(line: str, name: str) -> tuple[list[dict], dict | None, str | No
     # mana ability at all -- the single most deck-breaking thing this generator
     # can do, and it did it to every basic land in the format.
     bare = line.replace("(", "").replace(")", "").strip()
-    match = _MANA_TAIL.search(bare)
+    match = MANA_TAIL.search(bare)
     if match is None:
         return [], None, None
     tail = match.group("tail").strip()

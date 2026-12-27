@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**593 cards** blocked by **470** capabilities.
+**596 cards** blocked by **473** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -316,6 +316,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [lose-the-game](#lose-the-game) | 1 | 1512 | op |
 | [mana-ability-leading-rider](#mana-ability-leading-rider) | 1 | 4080 | engine |
 | [mana-doubling-replacement](#mana-doubling-replacement) | 1 | 1807 | replacement |
+| [mana-grant-enters-with-counters](#mana-grant-enters-with-counters) | 1 | 12890 | replacement |
 | [mana-produced-color](#mana-produced-color) | 1 | 13900 | value |
 | [mana-restriction-cast-from-zone](#mana-restriction-cast-from-zone) | 1 | 9291 | engine |
 | [mana-restriction-cost-contains-x](#mana-restriction-cost-contains-x) | 1 | 5017 | engine |
@@ -433,7 +434,9 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [soulbond-paired-trigger](#soulbond-paired-trigger) | 1 | 10852 | selector |
 | [source-bound-cant-attack-or-block](#source-bound-cant-attack-or-block) | 1 | 8222 | engine |
 | [source-filtered-damage-shield](#source-filtered-damage-shield) | 1 | 3089 | op |
+| [spell-becomes-permanent-with-hexproof-until-your-next-turn](#spell-becomes-permanent-with-hexproof-until-your-next-turn) | 1 | 4321 | op |
 | [spell-copy-replacement](#spell-copy-replacement) | 1 | 1719 | replacement |
+| [spell-gains-sunburst](#spell-gains-sunburst) | 1 | 4813 | op |
 | [spell-has-cascade-filter](#spell-has-cascade-filter) | 1 | 12447 | selector |
 | [spells-cast-per-player](#spells-cast-per-player) | 1 | 539 | value |
 | [spirit-1-1-u-flying](#spirit-1-1-u-flying) | 1 | 13814 | token |
@@ -5672,6 +5675,20 @@ Blocks **1** card.
 
 </details>
 
+## mana-grant-enters-with-counters
+
+Blocks **1** card.
+
+- **(replacement)** mana_grant taking `enters_with` counters and an excluded subtype, so a non-Human creature spell paid for with this mana enters with one more +1/+1 counter
+  <br>Why the existing vocabulary won't do: mana_grant's only counters are Opal Palace's enters_with_command_zone_casts, and mana_spent_trigger is a triggered ability that uses the stack, where this sentence is a replacement effect
+
+<details><summary>Cards waiting on this</summary>
+
+- **Animal Attendant** (rank 12890) — `animal_attendant`
+  - {T}: Add one mana of any color. If that mana is spent to cast a non-Human creature spell, that creature enters with an additional +1/+1 counter on it.
+
+</details>
+
 ## mana-produced-color
 
 Blocks **1** card.
@@ -7346,6 +7363,20 @@ Blocks **1** card.
 
 </details>
 
+## spell-becomes-permanent-with-hexproof-until-your-next-turn
+
+Blocks **1** card.
+
+- **(op)** an op for mana_spent_trigger that gives the permanent a spell becomes hexproof until your next turn
+  <br>Why the existing vocabulary won't do: spell_enters_with_counters places the counter, but a keyword granted to the spell is cleared as it moves to the battlefield, and mana_grant's duration is always until end of turn
+
+<details><summary>Cards waiting on this</summary>
+
+- **Jade Orb of Dragonkind** (rank 4321) — `jade_orb_of_dragonkind`
+  - {T}: Add {G}. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn. (It can't be the target of spells or abilities your opponents control.)
+
+</details>
+
 ## spell-copy-replacement
 
 Blocks **1** card.
@@ -7357,6 +7388,20 @@ Blocks **1** card.
 
 - **Twinning Staff** (rank 1719) — `twinning_staff`
   - If you would copy a spell one or more times, instead copy it that many times plus an additional time. You may choose new targets for the additional copy
+
+</details>
+
+## spell-gains-sunburst
+
+Blocks **1** card.
+
+- **(op)** a delayed trigger's effect that gives the subject spell sunburst (702.44), read as the permanent enters
+  <br>Why the existing vocabulary won't do: sunburst is not a keyword the engine knows, and spell_enters_with_counters takes a fixed number of a fixed kind, where sunburst counts the colors of mana spent and picks the kind by the card type
+
+<details><summary>Cards waiting on this</summary>
+
+- **Solar Array** (rank 4813) — `solar_array`
+  - {T}: Add one mana of any color. When you next cast an artifact spell this turn, that spell gains sunburst. (If it's a creature, it enters with a +1/+1 counter on it for each color of mana spent to cast it. Otherwise, it enters with that many charge counters on it.)
 
 </details>
 

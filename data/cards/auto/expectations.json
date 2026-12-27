@@ -1045,9 +1045,6 @@
     },
     "zone": "graveyard"
   },
-  "animal_attendant": {
-    "zone": "battlefield"
-  },
   "animal_friend": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -14211,9 +14208,6 @@
     "battlefield_count": 33,
     "zone": "battlefield"
   },
-  "jade_orb_of_dragonkind": {
-    "zone": "battlefield"
-  },
   "jagwasp_swarm": {
     "zone": "battlefield"
   },
@@ -25596,9 +25590,6 @@
     "zone": "battlefield"
   },
   "sokka_wolf_cove_s_protector": {
-    "zone": "battlefield"
-  },
-  "solar_array": {
     "zone": "battlefield"
   },
   "solar_transformer": {

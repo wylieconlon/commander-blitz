@@ -937,6 +937,7 @@ def _mana_grant(spec: Any, is_mana_ability: bool, where: str) -> ManaKeywordGran
     unknown = set(spec) - {
         "keywords",
         "spell_types",
+        "spell_subtypes",
         "commander_only",
         "enters_with_command_zone_casts",
     }
@@ -984,9 +985,15 @@ def _mana_grant(spec: Any, is_mana_ability: bool, where: str) -> ManaKeywordGran
         if str(name) not in KNOWN_TYPES:
             raise DslError(f"{where}: 'mana_grant' has unknown card type {name!r}")
         types.append(str(name))
+    subtypes = spec.get("spell_subtypes") or []
+    if not isinstance(subtypes, list) or not all(
+        isinstance(name, str) and name for name in subtypes
+    ):
+        raise DslError(f"{where}: 'mana_grant.spell_subtypes' is a list of subtype names")
     return ManaKeywordGrant(
         keywords=tuple(keywords),
         spell_types=tuple(types),
+        spell_subtypes=tuple(subtypes),
         commander_only=commander_only,
         command_zone_cast_counters=by_casts,
     )

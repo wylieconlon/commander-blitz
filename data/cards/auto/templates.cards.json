@@ -10817,6 +10817,17 @@
             {
               "mana": "{C}{C}",
               "op": "add_mana"
+            },
+            {
+              "amount": {
+                "const": 2
+              },
+              "op": "damage",
+              "player": "you",
+              "source_object": {
+                "self_only": true,
+                "zone": "battlefield"
+              }
             }
           ],
           "is_mana_ability": true,
@@ -10889,6 +10900,13 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "cast": [
+              [
+                "creature"
+              ]
+            ]
+          },
           "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell."
         }
       ],
@@ -12330,85 +12348,6 @@
       ],
       "types": [
         "Instant"
-      ]
-    },
-    {
-      "abilities": [
-        {
-          "cost": {
-            "tap": true
-          },
-          "effects": [
-            {
-              "modes": [
-                {
-                  "effects": [
-                    {
-                      "mana": "{B}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{G}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{R}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{U}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{W}",
-                      "op": "add_mana"
-                    }
-                  ]
-                }
-              ],
-              "op": "choose_mode"
-            }
-          ],
-          "is_mana_ability": true,
-          "kind": "activated",
-          "text": "{T}: Add one mana of any color. If that mana is spent to cast a non-Human creature spell, that creature enters with an additional +1/+1 counter on it."
-        }
-      ],
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
-      "id": "animal_attendant",
-      "mana_cost": "{1}{G}",
-      "name": "Animal Attendant",
-      "oracle_text": "{T}: Add one mana of any color. If that mana is spent to cast a non-Human creature spell, that creature enters with an additional +1/+1 counter on it.",
-      "power": 2,
-      "source": "auto",
-      "subtypes": [
-        "Human",
-        "Citizen"
-      ],
-      "toughness": 2,
-      "types": [
-        "Creature"
       ]
     },
     {
@@ -22833,6 +22772,14 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "activate": "any",
+            "cast": [
+              [
+                "artifact"
+              ]
+            ]
+          },
           "text": "{T}: Add {C}. Spend this mana only to activate an ability or cast an artifact spell."
         }
       ],
@@ -29491,6 +29438,13 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "cast": [
+              [
+                "creature"
+              ]
+            ]
+          },
           "text": "{T}: Add one mana of any color. Spend this mana only to cast a creature spell."
         }
       ],
@@ -41339,6 +41293,43 @@
             {
               "mana": "{C}{C}",
               "op": "add_mana"
+            },
+            {
+              "duration": "once_this_turn",
+              "effects": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "op": "draw",
+                  "player": "you"
+                },
+                {
+                  "amount": {
+                    "half": {
+                      "of": {
+                        "x": true
+                      },
+                      "round": "down"
+                    }
+                  },
+                  "op": "gain_life",
+                  "player": "you"
+                }
+              ],
+              "op": "delayed_trigger",
+              "text": "When you next cast a spell with {X} in its mana cost this turn, you draw a card and gain half X life, rounded down.",
+              "trigger": {
+                "condition": {
+                  "exists": {
+                    "binding": "subject",
+                    "x_in_mana_cost": true,
+                    "zone": "stack"
+                  }
+                },
+                "controller": "you",
+                "event": "spell_cast"
+              }
             }
           ],
           "is_mana_ability": true,
@@ -50305,6 +50296,17 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_grant": {
+            "keywords": [
+              "haste"
+            ],
+            "spell_subtypes": [
+              "Dragon"
+            ],
+            "spell_types": [
+              "Creature"
+            ]
+          },
           "text": "{T}: Add {R}. If that mana is spent on a Dragon creature spell, it gains haste until end of turn."
         }
       ],
@@ -67151,6 +67153,25 @@
           "trigger": {
             "counter": "+1/+1",
             "event": "counter_placed",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "controller": "owner",
+              "objects": {
+                "controller": "any",
+                "exiled_with": "self",
+                "zone": "exile"
+              },
+              "op": "put_onto_battlefield"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever one or more +1/+1 counters are put on this creature, exile up to one other target nonland permanent until this creature leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
             "source": "self"
           }
         }
@@ -100194,6 +100215,17 @@
             {
               "mana": "{B}",
               "op": "add_mana"
+            },
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "damage",
+              "player": "you",
+              "source_object": {
+                "self_only": true,
+                "zone": "battlefield"
+              }
             }
           ],
           "is_mana_ability": true,
@@ -131038,6 +131070,25 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_spent_trigger": {
+            "effects": [
+              {
+                "amount": {
+                  "const": 1
+                },
+                "op": "draw",
+                "player": "you"
+              }
+            ],
+            "spell": {
+              "mana_value": {
+                "op": ">=",
+                "value": {
+                  "const": 6
+                }
+              }
+            }
+          },
           "text": "{T}: Add {G}. When you spend this mana to cast a spell with mana value 6 or greater, draw a card."
         }
       ],
@@ -143468,6 +143519,14 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "activate": "any",
+            "cast": [
+              [
+                "artifact"
+              ]
+            ]
+          },
           "text": "{T}: Add {U}. Spend this mana only to cast an artifact spell or activate an ability."
         }
       ],
@@ -159411,6 +159470,23 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "exists": {
+                "controller": "you",
+                "power": {
+                  "op": ">=",
+                  "value": {
+                    "const": 4
+                  }
+                },
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          },
           "cost": {
             "tap": true
           },
@@ -159453,6 +159529,76 @@
                   "effects": [
                     {
                       "mana": "{W}",
+                      "op": "add_mana"
+                    }
+                  ]
+                }
+              ],
+              "op": "choose_mode"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add one mana of any color. If you control a creature with power 4 or greater, add two mana of any one color instead."
+        },
+        {
+          "condition": {
+            "exists": {
+              "controller": "you",
+              "power": {
+                "op": ">=",
+                "value": {
+                  "const": 4
+                }
+              },
+              "types": [
+                "Creature"
+              ],
+              "zone": "battlefield"
+            }
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "modes": [
+                {
+                  "effects": [
+                    {
+                      "mana": "{W}{W}",
+                      "op": "add_mana"
+                    }
+                  ]
+                },
+                {
+                  "effects": [
+                    {
+                      "mana": "{U}{U}",
+                      "op": "add_mana"
+                    }
+                  ]
+                },
+                {
+                  "effects": [
+                    {
+                      "mana": "{B}{B}",
+                      "op": "add_mana"
+                    }
+                  ]
+                },
+                {
+                  "effects": [
+                    {
+                      "mana": "{R}{R}",
+                      "op": "add_mana"
+                    }
+                  ]
+                },
+                {
+                  "effects": [
+                    {
+                      "mana": "{G}{G}",
                       "op": "add_mana"
                     }
                   ]
@@ -166893,6 +167039,18 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "activate": [
+              [
+                "Dinosaur"
+              ]
+            ],
+            "cast": [
+              [
+                "Dinosaur"
+              ]
+            ]
+          },
           "text": "{T}: Add one mana of any color. Spend this mana only to cast a Dinosaur spell or activate an ability of a Dinosaur source."
         }
       ],
@@ -168226,38 +168384,6 @@
       "toughness": 1,
       "types": [
         "Creature"
-      ]
-    },
-    {
-      "abilities": [
-        {
-          "cost": {
-            "tap": true
-          },
-          "effects": [
-            {
-              "mana": "{G}",
-              "op": "add_mana"
-            }
-          ],
-          "is_mana_ability": true,
-          "kind": "activated",
-          "text": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn. (It can't be the target of spells or abilities your opponents control.)"
-        }
-      ],
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
-      "id": "jade_orb_of_dragonkind",
-      "mana_cost": "{2}{G}",
-      "name": "Jade Orb of Dragonkind",
-      "oracle_text": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, it enters with an additional +1/+1 counter on it and gains hexproof until your next turn. (It can't be the target of spells or abilities your opponents control.)",
-      "source": "auto",
-      "types": [
-        "Artifact"
       ]
     },
     {
@@ -186805,6 +186931,25 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_spent_trigger": {
+            "effects": [
+              {
+                "amount": {
+                  "const": 2
+                },
+                "op": "scry",
+                "player": "you"
+              }
+            ],
+            "spell": {
+              "subtypes": [
+                "Dragon"
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
+          },
           "text": "{T}: Add {U}. When you spend this mana to cast a Dragon creature spell, scry 2. (Look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)"
         }
       ],
@@ -188345,12 +188490,58 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "cmp": ">=",
+              "left": {
+                "count": {
+                  "controller": "you",
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "battlefield"
+                }
+              },
+              "right": {
+                "const": 4
+              }
+            }
+          },
           "cost": {
             "tap": true
           },
           "effects": [
             {
               "mana": "{G}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {G}. If you control four or more creatures, add {G}{G} instead."
+        },
+        {
+          "condition": {
+            "cmp": ">=",
+            "left": {
+              "count": {
+                "controller": "you",
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            },
+            "right": {
+              "const": 4
+            }
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{G}{G}",
               "op": "add_mana"
             }
           ],
@@ -213363,6 +213554,13 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "cast": [
+              [
+                "artifact"
+              ]
+            ]
+          },
           "text": "{T}: Add {C}{C}{C}. Spend this mana only to cast artifact spells."
         }
       ],
@@ -218503,6 +218701,15 @@
     {
       "abilities": [
         {
+          "condition": {
+            "exists": {
+              "controller": "you",
+              "subtypes": [
+                "Dragon"
+              ],
+              "zone": "battlefield"
+            }
+          },
           "cost": {
             "tap": true
           },
@@ -221676,6 +221883,25 @@
           "text": "When this enchantment enters, exile target artifact or creature an opponent controls until this enchantment leaves the battlefield.",
           "trigger": {
             "event": "self_enters"
+          }
+        },
+        {
+          "effects": [
+            {
+              "controller": "owner",
+              "objects": {
+                "controller": "any",
+                "exiled_with": "self",
+                "zone": "exile"
+              },
+              "op": "put_onto_battlefield"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this enchantment enters, exile target artifact or creature an opponent controls until this enchantment leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
           }
         }
       ],
@@ -230100,6 +230326,18 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "activate": [
+              [
+                "artifact"
+              ]
+            ],
+            "cast": [
+              [
+                "artifact"
+              ]
+            ]
+          },
           "text": "{T}: Add {U}. Spend this mana only to cast an artifact spell or activate an ability of an artifact source."
         }
       ],
@@ -234438,6 +234676,9 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "activate": "any"
+          },
           "text": "{T}: Add {C}{U}. Spend this mana only to activate abilities."
         }
       ],
@@ -246911,6 +247152,15 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_restriction": {
+            "cast": [
+              [
+                {
+                  "min_colors": 2
+                }
+              ]
+            ]
+          },
           "text": "{T}: Add one mana of any color. Spend this mana only to cast a multicolored spell."
         }
       ],
@@ -253349,6 +253599,13 @@
             {
               "mana": "{C}",
               "op": "add_mana"
+            },
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "gain_life",
+              "player": "you"
             }
           ],
           "is_mana_ability": true,
@@ -257136,6 +257393,27 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_spent_trigger": {
+            "effects": [
+              {
+                "new_targets": true,
+                "op": "copy_spell",
+                "spells": {
+                  "binding": "subject",
+                  "zone": "stack"
+                }
+              }
+            ],
+            "spell": {
+              "any_types": [
+                "Instant",
+                "Sorcery"
+              ],
+              "colors": [
+                "R"
+              ]
+            }
+          },
           "text": "{T}: Add {R}. When that mana is spent to cast a red instant or sorcery spell, copy that spell and you may choose new targets for the copy."
         }
       ],
@@ -260159,6 +260437,33 @@
                 }
               ],
               "op": "choose_mode"
+            },
+            {
+              "duration": "until_it_fires",
+              "effects": [
+                {
+                  "as": "heir",
+                  "op": "choose_player",
+                  "players": "each_opponent",
+                  "prompt": "Choose an opponent to gain control of Rainbow Vale"
+                },
+                {
+                  "duration": "permanent",
+                  "objects": {
+                    "self_only": true
+                  },
+                  "op": "gain_control",
+                  "player": {
+                    "binding": "heir"
+                  }
+                }
+              ],
+              "op": "delayed_trigger",
+              "text": "An opponent gains control of this land at the beginning of the next end step.",
+              "trigger": {
+                "controller": "any",
+                "event": "end_step"
+              }
             }
           ],
           "is_mana_ability": true,
@@ -262387,12 +262692,58 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "exists": {
+                "controller": "you",
+                "power": {
+                  "op": ">=",
+                  "value": {
+                    "const": 4
+                  }
+                },
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          },
           "cost": {
             "tap": true
           },
           "effects": [
             {
               "mana": "{G}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {G}. If you control a creature with power 4 or greater, add {G}{G} instead."
+        },
+        {
+          "condition": {
+            "exists": {
+              "controller": "you",
+              "power": {
+                "op": ">=",
+                "value": {
+                  "const": 4
+                }
+              },
+              "types": [
+                "Creature"
+              ],
+              "zone": "battlefield"
+            }
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{G}{G}",
               "op": "add_mana"
             }
           ],
@@ -272469,12 +272820,46 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "cmp": ">",
+              "left": {
+                "lands_played_this_turn": "you"
+              },
+              "right": {
+                "const": 0
+              }
+            }
+          },
           "cost": {
             "tap": true
           },
           "effects": [
             {
               "mana": "{U}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {U}. If you played a land this turn, add {B} instead."
+        },
+        {
+          "condition": {
+            "cmp": ">",
+            "left": {
+              "lands_played_this_turn": "you"
+            },
+            "right": {
+              "const": 0
+            }
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{B}",
               "op": "add_mana"
             }
           ],
@@ -281909,6 +282294,25 @@
           ],
           "is_mana_ability": true,
           "kind": "activated",
+          "mana_spent_trigger": {
+            "effects": [
+              {
+                "amount": {
+                  "const": 2
+                },
+                "op": "gain_life",
+                "player": "you"
+              }
+            ],
+            "spell": {
+              "subtypes": [
+                "Dragon"
+              ],
+              "types": [
+                "Creature"
+              ]
+            }
+          },
           "text": "{T}: Add {G}. When you spend this mana to cast a Dragon creature spell, you gain 2 life."
         }
       ],
@@ -305277,75 +305681,6 @@
       "toughness": 3,
       "types": [
         "Creature"
-      ]
-    },
-    {
-      "abilities": [
-        {
-          "cost": {
-            "tap": true
-          },
-          "effects": [
-            {
-              "modes": [
-                {
-                  "effects": [
-                    {
-                      "mana": "{B}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{G}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{R}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{U}",
-                      "op": "add_mana"
-                    }
-                  ]
-                },
-                {
-                  "effects": [
-                    {
-                      "mana": "{W}",
-                      "op": "add_mana"
-                    }
-                  ]
-                }
-              ],
-              "op": "choose_mode"
-            }
-          ],
-          "is_mana_ability": true,
-          "kind": "activated",
-          "text": "{T}: Add one mana of any color. When you next cast an artifact spell this turn, that spell gains sunburst. (If it's a creature, it enters with a +1/+1 counter on it for each color of mana spent to cast it. Otherwise, it enters with that many charge counters on it.)"
-        }
-      ],
-      "color_identity": [],
-      "colors": [],
-      "id": "solar_array",
-      "mana_cost": "{3}",
-      "name": "Solar Array",
-      "oracle_text": "{T}: Add one mana of any color. When you next cast an artifact spell this turn, that spell gains sunburst. (If it's a creature, it enters with a +1/+1 counter on it for each color of mana spent to cast it. Otherwise, it enters with that many charge counters on it.)",
-      "source": "auto",
-      "types": [
-        "Artifact"
       ]
     },
     {
@@ -364436,12 +364771,72 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "all": [
+                {
+                  "exists": {
+                    "controller": "you",
+                    "subtypes": [
+                      "Power-Plant"
+                    ],
+                    "zone": "battlefield"
+                  }
+                },
+                {
+                  "exists": {
+                    "controller": "you",
+                    "subtypes": [
+                      "Tower"
+                    ],
+                    "zone": "battlefield"
+                  }
+                }
+              ]
+            }
+          },
           "cost": {
             "tap": true
           },
           "effects": [
             {
               "mana": "{C}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {C}. If you control an Urza's Power-Plant and an Urza's Tower, add {C}{C} instead."
+        },
+        {
+          "condition": {
+            "all": [
+              {
+                "exists": {
+                  "controller": "you",
+                  "subtypes": [
+                    "Power-Plant"
+                  ],
+                  "zone": "battlefield"
+                }
+              },
+              {
+                "exists": {
+                  "controller": "you",
+                  "subtypes": [
+                    "Tower"
+                  ],
+                  "zone": "battlefield"
+                }
+              }
+            ]
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{C}{C}",
               "op": "add_mana"
             }
           ],
@@ -364467,12 +364862,72 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "all": [
+                {
+                  "exists": {
+                    "controller": "you",
+                    "subtypes": [
+                      "Mine"
+                    ],
+                    "zone": "battlefield"
+                  }
+                },
+                {
+                  "exists": {
+                    "controller": "you",
+                    "subtypes": [
+                      "Tower"
+                    ],
+                    "zone": "battlefield"
+                  }
+                }
+              ]
+            }
+          },
           "cost": {
             "tap": true
           },
           "effects": [
             {
               "mana": "{C}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Tower, add {C}{C} instead."
+        },
+        {
+          "condition": {
+            "all": [
+              {
+                "exists": {
+                  "controller": "you",
+                  "subtypes": [
+                    "Mine"
+                  ],
+                  "zone": "battlefield"
+                }
+              },
+              {
+                "exists": {
+                  "controller": "you",
+                  "subtypes": [
+                    "Tower"
+                  ],
+                  "zone": "battlefield"
+                }
+              }
+            ]
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{C}{C}",
               "op": "add_mana"
             }
           ],
@@ -364635,12 +365090,72 @@
     {
       "abilities": [
         {
+          "condition": {
+            "not": {
+              "all": [
+                {
+                  "exists": {
+                    "controller": "you",
+                    "subtypes": [
+                      "Mine"
+                    ],
+                    "zone": "battlefield"
+                  }
+                },
+                {
+                  "exists": {
+                    "controller": "you",
+                    "subtypes": [
+                      "Power-Plant"
+                    ],
+                    "zone": "battlefield"
+                  }
+                }
+              ]
+            }
+          },
           "cost": {
             "tap": true
           },
           "effects": [
             {
               "mana": "{C}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {C}. If you control an Urza's Mine and an Urza's Power-Plant, add {C}{C}{C} instead."
+        },
+        {
+          "condition": {
+            "all": [
+              {
+                "exists": {
+                  "controller": "you",
+                  "subtypes": [
+                    "Mine"
+                  ],
+                  "zone": "battlefield"
+                }
+              },
+              {
+                "exists": {
+                  "controller": "you",
+                  "subtypes": [
+                    "Power-Plant"
+                  ],
+                  "zone": "battlefield"
+                }
+              }
+            ]
+          },
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{C}{C}{C}",
               "op": "add_mana"
             }
           ],
@@ -380591,6 +381106,25 @@
           "text": "When this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.",
           "trigger": {
             "event": "self_enters"
+          }
+        },
+        {
+          "effects": [
+            {
+              "controller": "owner",
+              "objects": {
+                "controller": "any",
+                "exiled_with": "self",
+                "zone": "exile"
+              },
+              "op": "put_onto_battlefield"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this artifact enters, exile target nonland permanent an opponent controls until this artifact leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
           }
         },
         {

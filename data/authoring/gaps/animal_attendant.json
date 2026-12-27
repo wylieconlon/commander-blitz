@@ -1,0 +1,21 @@
+{
+  "card_id": "animal_attendant",
+  "name": "Animal Attendant",
+  "oracle_text": "{T}: Add one mana of any color. If that mana is spent to cast a non-Human creature spell, that creature enters with an additional +1/+1 counter on it.",
+  "blocked_sentences": [
+    "{T}: Add one mana of any color. If that mana is spent to cast a non-Human creature spell, that creature enters with an additional +1/+1 counter on it."
+  ],
+  "needs": [
+    {
+      "capability": "mana_grant_enters_with_counters",
+      "kind": "replacement",
+      "what": "mana_grant taking `enters_with` counters and an excluded subtype, so a non-Human creature spell paid for with this mana enters with one more +1/+1 counter",
+      "why_existing_wont_do": "mana_grant's only counters are Opal Palace's enters_with_command_zone_casts, and mana_spent_trigger is a triggered ability that uses the stack, where this sentence is a replacement effect"
+    }
+  ],
+  "closest_existing": [
+    "mana_grant",
+    "mana_spent_trigger"
+  ],
+  "confidence": "high"
+}

@@ -651,6 +651,9 @@ class ManaKeywordGrant(NamedTuple):
 
     keywords: tuple[str, ...] = ()
     spell_types: tuple[str, ...] = ()
+    #: "…spent on a **Dragon** creature spell" (Carnelian Orb of Dragonkind).
+    #: Any one of them is enough; empty asks nothing of the spell's subtypes.
+    spell_subtypes: tuple[str, ...] = ()
     #: "If you spend this mana to cast **your commander**" (Opal Palace): the
     #: grant goes only to a spell that is a commander the payer owns.
     commander_only: bool = False
