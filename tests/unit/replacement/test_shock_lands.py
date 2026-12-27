@@ -115,7 +115,7 @@ class TestTheQuestionWhereItIsStillAsked:
 
 class TestTheGeneratorReadsIt:
     def facts(self, text: str):
-        return SimpleNamespace(oracle_text=text)
+        return SimpleNamespace(name="Test Land", oracle_text=text)
 
     def test_a_shock_land_gets_its_price(self):
         text = "({T}: Add {B} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped."

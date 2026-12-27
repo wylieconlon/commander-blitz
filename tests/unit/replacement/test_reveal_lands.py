@@ -40,7 +40,7 @@ TEMPLE = (
 
 
 def facts(text: str):
-    return SimpleNamespace(oracle_text=text)
+    return SimpleNamespace(name="Test Land", oracle_text=text)
 
 
 class TestTheGeneratorReadsIt:

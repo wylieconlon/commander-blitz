@@ -1,0 +1,21 @@
+{
+  "card_id": "deadeye_harpooner",
+  "name": "Deadeye Harpooner",
+  "oracle_text": "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, destroy target tapped creature an opponent controls.",
+  "blocked_sentences": [
+    "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, destroy target tapped creature an opponent controls."
+  ],
+  "needs": [
+    {
+      "capability": "revolt",
+      "kind": "value",
+      "what": "a value (revolt) that a permanent the player controlled left the battlefield this turn, whatever it was and wherever it went",
+      "why_existing_wont_do": "the turn ledger counts creatures that died and permanents that entered, but nothing counts every permanent that left"
+    }
+  ],
+  "closest_existing": [
+    "exists",
+    "permanents_entered_this_turn"
+  ],
+  "confidence": "high"
+}

@@ -1164,6 +1164,10 @@
     }
   },
   "arboreal_grazer": {
+    "battlefield_count": 34,
+    "hand_size": {
+      "0": 0
+    },
     "zone": "battlefield"
   },
   "arc_reactor": {
@@ -1431,6 +1435,10 @@
     "zone": "battlefield"
   },
   "argothian_opportunist": {
+    "tokens": {
+      "count": 1,
+      "id": "powerstone_token"
+    },
     "zone": "battlefield"
   },
   "argothian_swine": {
@@ -6602,9 +6610,6 @@
     },
     "zone": "battlefield"
   },
-  "deadeye_harpooner": {
-    "zone": "battlefield"
-  },
   "deadly_brew": {
     "battlefield_count": 31,
     "opponent_battlefield_count": 5,
@@ -8370,6 +8375,10 @@
     "zone": "battlefield"
   },
   "elvish_pioneer": {
+    "battlefield_count": 34,
+    "hand_size": {
+      "0": 0
+    },
     "zone": "battlefield"
   },
   "elvish_piper": {
@@ -10258,11 +10267,6 @@
       "0": 41
     }
   },
-  "foot_ninjas": {
-    "life": {
-      "0": 43
-    }
-  },
   "foot_soldiers": {
     "zone": "battlefield"
   },
@@ -11946,6 +11950,10 @@
     "zone": "battlefield"
   },
   "great_desert_prospector": {
+    "tokens": {
+      "count": 2,
+      "id": "powerstone_token"
+    },
     "zone": "battlefield"
   },
   "great_forest_druid": {
@@ -12274,6 +12282,10 @@
     "zone": "battlefield"
   },
   "h_e_r_b_i_e_scout_unit": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "hakbal_of_the_surging_soul": {
@@ -13343,6 +13355,10 @@
     "zone": "battlefield"
   },
   "hydra_troopers": {
+    "tokens": {
+      "count": 1,
+      "id": "villain_2_1_b_menace"
+    },
     "zone": "battlefield"
   },
   "hydroid_krasis": {
@@ -15344,6 +15360,10 @@
     "zone": "battlefield"
   },
   "koilos_roc": {
+    "tokens": {
+      "count": 1,
+      "id": "powerstone_token"
+    },
     "zone": "battlefield"
   },
   "kolaghan_s_command": {
@@ -15374,6 +15394,10 @@
     "zone": "battlefield"
   },
   "kor_cartographer": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "kor_cause_of_vengeance": {
@@ -16271,6 +16295,10 @@
     "zone": "battlefield"
   },
   "long_bodied_grey_dog": {
+    "tokens": {
+      "count": 1,
+      "id": "treasure_token"
+    },
     "zone": "battlefield"
   },
   "long_range_sensor": {
@@ -18459,6 +18487,10 @@
     }
   },
   "mutable_explorer": {
+    "tokens": {
+      "count": 1,
+      "id": "mutavault_token"
+    },
     "zone": "battlefield"
   },
   "mutalith_vortex_beast": {
@@ -19529,6 +19561,7 @@
     "zone": "battlefield"
   },
   "old_growth_dryads": {
+    "opponent_battlefield_count": 7,
     "zone": "battlefield"
   },
   "old_one_eye": {
@@ -19617,6 +19650,10 @@
     "zone": "battlefield"
   },
   "ondu_giant": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "ondu_spiritdancer": {
@@ -21042,6 +21079,10 @@
     "zone": "battlefield"
   },
   "primeval_herald": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "primeval_protector": {
@@ -21052,6 +21093,10 @@
     "zone": "battlefield"
   },
   "primeval_titan": {
+    "battlefield_count": 35,
+    "library_size": {
+      "0": 38
+    },
     "zone": "battlefield"
   },
   "primevals_glorious_rebirth": {
@@ -21564,6 +21609,10 @@
     "zone": "battlefield"
   },
   "quirion_trailblazer": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "rabanastre_royal_city": {
@@ -22284,6 +22333,10 @@
     "zone": "battlefield"
   },
   "rendmaw_creaking_nest": {
+    "tokens": {
+      "count": 1,
+      "id": "bird_2_2_b_flying"
+    },
     "zone": "battlefield"
   },
   "renegade_bull": {
@@ -23600,6 +23653,10 @@
     "zone": "battlefield"
   },
   "scampering_surveyor": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "scaretiller": {
@@ -24897,9 +24954,6 @@
     },
     "zone": "battlefield"
   },
-  "silver_surfer_cosmic_voyager": {
-    "zone": "battlefield"
-  },
   "silver_surfer_galactus_s_herald": {
     "hand_size": {
       "0": 1
@@ -24980,6 +25034,10 @@
     "zone": "battlefield"
   },
   "sin_spira_s_punishment": {
+    "battlefield_count": 34,
+    "graveyard_size": {
+      "0": 1
+    },
     "zone": "battlefield"
   },
   "sin_unending_cataclysm": {
@@ -26226,9 +26284,6 @@
   "standing_troops": {
     "zone": "battlefield"
   },
-  "stangg_echo_warrior": {
-    "zone": "battlefield"
-  },
   "star_athlete": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -26430,6 +26485,10 @@
     "zone": "battlefield"
   },
   "stone_retrieval_unit": {
+    "tokens": {
+      "count": 1,
+      "id": "powerstone_token"
+    },
     "zone": "battlefield"
   },
   "stone_throwing_devils": {
@@ -30291,9 +30350,6 @@
   "updraft_elemental": {
     "zone": "battlefield"
   },
-  "uphill_battle": {
-    "zone": "battlefield"
-  },
   "upwelling": {
     "battlefield_count": 33,
     "zone": "battlefield"
@@ -31918,6 +31974,10 @@
     "zone": "graveyard"
   },
   "wild_wanderer": {
+    "battlefield_count": 34,
+    "library_size": {
+      "0": 39
+    },
     "zone": "battlefield"
   },
   "wild_wasteland": {
@@ -32515,9 +32575,6 @@
     "hand_size": {
       "0": 1
     },
-    "zone": "battlefield"
-  },
-  "yavimaya_dryad": {
     "zone": "battlefield"
   },
   "yavimaya_elder": {

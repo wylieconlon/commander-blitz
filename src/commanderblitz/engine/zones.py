@@ -2225,11 +2225,14 @@ def _enter_battlefield(
             # is written into the copiable values, on `copying_keywords`.
             #
             # The rest of this loop goes on reading the **printed** card's
-            # replacements, which is what every card in this family wants:
-            # Vesuva's "enter tapped" is printed on Vesuva, not on the land it
-            # copies. The one addition is the copied face's "enters with"
-            # counters, appended below.
+            # replacements: the land Vesuva copies does not get to say how
+            # Vesuva enters. The one addition is the copied face's "enters
+            # with" counters, appended below.
             if copy_on_arrival is not None:
+                # "…enter **tapped** as a copy" (Vesuva): part of the choice, so
+                # a declined copy enters untapped.
+                if replacement.get("tapped"):
+                    obj.tapped = True
                 exception = replacement.get("except_") or {}
                 # "…except **if this creature was embalmed**, the token has no
                 # mana cost…" (Vizier of Many Faces): an exception that is

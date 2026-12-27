@@ -503,6 +503,10 @@
     "artist": "Matt Cavotta",
     "scryfall_id": "e8d2180b-f54c-47a9-9458-28e7a19e35ee"
   },
+  "ally_1_1_w": {
+    "artist": "Salvatorre Zee Yazzie",
+    "scryfall_id": "01439983-8394-4a0c-9e9e-92a3f1927fe3"
+  },
   "almost_perfect": {
     "artist": "Elizabeth Peir\u00f3",
     "scryfall_id": "0b645f84-4213-41ba-8860-332971606f26"
@@ -2213,6 +2217,10 @@
     "scryfall_id": "456832f6-60b5-46d7-b37e-4fb44e60e792"
   },
   "bird_1_1_w_flying": {
+    "artist": "David Szabo",
+    "scryfall_id": "456832f6-60b5-46d7-b37e-4fb44e60e792"
+  },
+  "bird_2_2_b_flying": {
     "artist": "David Szabo",
     "scryfall_id": "456832f6-60b5-46d7-b37e-4fb44e60e792"
   },
@@ -5396,10 +5404,6 @@
     "artist": "Zoltan Boros",
     "scryfall_id": "e67b8f21-c173-4d1d-8224-2eba4bcc6975"
   },
-  "deadeye_harpooner": {
-    "artist": "Ryan Pancoast",
-    "scryfall_id": "a018decf-25e1-45fc-be7d-2523dcfb7a4c"
-  },
   "deadly_brew": {
     "artist": "Randy Vargas",
     "scryfall_id": "3e5493c3-0be2-467c-82f0-3ee1ca909d0c"
@@ -8328,10 +8332,6 @@
   "foot_headquarters": {
     "artist": "Hokyoung Kim",
     "scryfall_id": "45e68113-3f05-4547-947d-4cb9ebfa73c7"
-  },
-  "foot_ninjas": {
-    "artist": "Mikl\u00f3s Ligeti",
-    "scryfall_id": "abb1ab9c-b067-4b75-8e5b-a893b7948df1"
   },
   "foot_soldiers": {
     "artist": "Kev Walker",
@@ -15184,6 +15184,10 @@
     "artist": "Pace Wilder",
     "scryfall_id": "064a2fe8-0867-420f-b35c-71c3231a73ed"
   },
+  "mutavault_token": {
+    "artist": "Mark Poole",
+    "scryfall_id": "3d2f5d31-a1c6-465f-b518-b40acdfab8aa"
+  },
   "mutilate": {
     "artist": "Zoltan Boros & Gabor Szikszai",
     "scryfall_id": "c2038b12-30b8-42ff-a15d-87cbbf72c939"
@@ -17829,6 +17833,10 @@
   "rafiq_of_the_many": {
     "artist": "Meel Tamphanon",
     "scryfall_id": "3e402676-d699-4674-b411-0c55dade3261"
+  },
+  "ragavan_2_1_r": {
+    "artist": "Daniel Ljunggren",
+    "scryfall_id": "ef2891b2-56a0-40f4-a992-d9866451f946"
   },
   "raging_bull": {
     "artist": "Randy Asplund-Faith",
@@ -20566,10 +20574,6 @@
     "artist": "Zuzanna Wu\u017cyk",
     "scryfall_id": "a04fc3fa-119f-4dbf-a1b3-6f92812cd07d"
   },
-  "silver_surfer_cosmic_voyager": {
-    "artist": "Scott M. Fischer",
-    "scryfall_id": "4f200c66-2356-4aec-978b-6bb509a3d885"
-  },
   "silver_surfer_galactus_s_herald": {
     "artist": "Irvin Rodriguez",
     "scryfall_id": "657cc9b4-eb02-4b68-b395-35538d4ccccf"
@@ -21745,10 +21749,6 @@
   "standing_troops": {
     "artist": "Zoltan Boros",
     "scryfall_id": "75091277-99fe-428b-95bd-5cba9e0146ef"
-  },
-  "stangg_echo_warrior": {
-    "artist": "Randy Vargas",
-    "scryfall_id": "7722a9a1-2ff9-4a39-b56e-c7eef2ff9dcd"
   },
   "star_athlete": {
     "artist": "Andrey Kuzinskiy",
@@ -24961,10 +24961,6 @@
     "artist": "Raf Sarmento",
     "scryfall_id": "9621c700-569d-4d07-847e-68b97113415f"
   },
-  "uphill_battle": {
-    "artist": "Pete Venters",
-    "scryfall_id": "73fa3455-3ba0-41ad-aefd-40f183aed2a6"
-  },
   "upwelling": {
     "artist": "Chippy",
     "scryfall_id": "4cec2a66-0725-4933-8651-e2ba41a8f434"
@@ -26928,10 +26924,6 @@
   "yavimaya_cradle_of_growth": {
     "artist": "Sarah Finnigan",
     "scryfall_id": "ef59fa4b-a116-431c-a946-31007f0f034d"
-  },
-  "yavimaya_dryad": {
-    "artist": "Rebecca Guay",
-    "scryfall_id": "9807f9a8-a994-4fb2-ad33-3d80d9702bfe"
   },
   "yavimaya_elder": {
     "artist": "Ray Lago",

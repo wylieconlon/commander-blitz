@@ -52,7 +52,7 @@ from ..loader import compile_card
 from ..loader.linking import link_faces, validate_token_references
 from ..loader.vocabulary import KNOWN_KEYWORDS, normalize_keyword
 from ..loader.walk import _walk_effect_specs
-from ..proxy import CardFacts, lift_keywords
+from ..proxy import CardFacts, itself_enters_tapped, lift_keywords
 from ..proxy import _residual as proxy_residual
 from ..registry import CardRegistry
 from ..schema import CardModel
@@ -3188,7 +3188,7 @@ def _covered(card: CardDef, line: str) -> bool:
     # text, so the claim is matched on the replacement's event instead.
     for replacement in card.replacements:
         event = replacement.get("event")
-        if event == "self_enters_tapped" and "tapped" in lowered:
+        if event == "self_enters_tapped" and itself_enters_tapped(line, card.name):
             return True
         if event == "self_enters_with_counters" and "counter" in lowered and "enters" in lowered:
             return True
@@ -3223,6 +3223,9 @@ def _covered(card: CardDef, line: str) -> bool:
             # needs the timed `duration` and "…except it has haste" needs an
             # `except_`, or the card claims a sentence it only half performs.
             if "until end of turn" in lowered and replacement.get("duration") != "end_of_turn":
+                continue
+            # "…enter tapped as a copy" (Vesuva).
+            if ("enter tapped as a copy" in lowered) != bool(replacement.get("tapped")):
                 continue
             # Each printed half of the exception needs its key: "…isn't
             # legendary" (Spark Double), "…his name is…" (Chameleon), "…enters

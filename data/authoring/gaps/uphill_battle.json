@@ -1,0 +1,20 @@
+{
+  "card_id": "uphill_battle",
+  "name": "Uphill Battle",
+  "oracle_text": "Creatures played by your opponents enter tapped.",
+  "blocked_sentences": [
+    "Creatures played by your opponents enter tapped."
+  ],
+  "needs": [
+    {
+      "capability": "enters_tapped_by_who_played_it",
+      "kind": "static",
+      "what": "an enters_tapped static that applies to creatures an opponent played, not to every creature an opponent controls",
+      "why_existing_wont_do": "`affects` reads the controller. A creature token, or one returned from a graveyard, was not played and would enter tapped too"
+    }
+  ],
+  "closest_existing": [
+    "enters_tapped"
+  ],
+  "confidence": "high"
+}

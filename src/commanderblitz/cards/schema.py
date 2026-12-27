@@ -1634,6 +1634,11 @@ class ReplacementModel(BaseModel):
     #: of turn**": at cleanup the copy and its exception end together and the
     #: permanent is its own printed card again.
     duration: Literal["permanent", "end_of_turn"] = "permanent"
+    #: `self_enters_as_copy`: "You may have this land enter **tapped** as a copy
+    #: of any land on the battlefield" (Vesuva). The permanent is tapped only
+    #: when the copy is chosen. Declined, it enters untapped as itself, which a
+    #: `self_enters_tapped` beside the copy gets wrong.
+    tapped: bool = False
     counter: str | None = None
     #: How many, as a plain integer or a **value expression** -- "enters with a
     #: +1/+1 counter on it for each other Human you control" is

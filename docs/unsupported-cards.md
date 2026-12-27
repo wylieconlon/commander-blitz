@@ -10,7 +10,7 @@ waiting on the same missing mechanic is a build order.
 Clear the top entry with `/extend-dsl <capability>`, then re-run
 `python scripts/author_cards.py --tier templates --retry` to harvest what it unblocks.
 
-**593 cards** blocked by **470** capabilities.
+**599 cards** blocked by **475** capabilities.
 
 | capability | cards | best EDHREC rank | kind |
 |---|---:|---:|---|
@@ -41,6 +41,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [experience-counters](#experience-counters) | 3 | 1480 | engine |
 | [omen](#omen) | 3 | 3355 | cost, engine |
 | [remove-bound-counter-kind](#remove-bound-counter-kind) | 3 | 4274 | op |
+| [revolt](#revolt) | 3 | 8154 | value |
 | [secret-choice](#secret-choice) | 3 | 3483 | decision |
 | [targets-only-self](#targets-only-self) | 3 | 8216 | trigger_event |
 | [token-halfling-1-1-w](#token-halfling-1-1-w) | 3 | 2910 | token |
@@ -76,7 +77,6 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [prevent-damage-to-controlled-permanents](#prevent-damage-to-controlled-permanents) | 2 | 3254 | op |
 | [replicate](#replicate) | 2 | 12791 | static_effect |
 | [reveal-until-rest-to-graveyard](#reveal-until-rest-to-graveyard) | 2 | 1606 | op |
-| [revolt](#revolt) | 2 | 8154 | value |
 | [robot-token-3-3](#robot-token-3-3) | 2 | 5966 | token |
 | [scry-trigger](#scry-trigger) | 2 | 9218 | trigger_event |
 | [static-greatest-power-in-graveyard](#static-greatest-power-in-graveyard) | 2 | 7077 | value |
@@ -170,6 +170,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [conspire](#conspire) | 1 | 17639 | static_effect |
 | [control-while-has-counter](#control-while-has-counter) | 1 | 10319 | op |
 | [copy-all-on-stack](#copy-all-on-stack) | 1 | 4558 | op |
+| [copy-attached-to-another-object](#copy-attached-to-another-object) | 1 | 15447 | op |
 | [copy-from-last-known-information](#copy-from-last-known-information) | 1 | 15208 | op |
 | [copy-spell-except-nonlegendary](#copy-spell-except-nonlegendary) | 1 | 6462 | op |
 | [copy-spell-forced-target](#copy-spell-forced-target) | 1 | 13586 | op |
@@ -226,6 +227,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [enters-as-copy-of-exiled-card](#enters-as-copy-of-exiled-card) | 1 | 19072 | replacement |
 | [enters-as-copy-with-ability](#enters-as-copy-with-ability) | 1 | 2009 | replacement |
 | [enters-replacement-exile-unless-cast-with-mana](#enters-replacement-exile-unless-cast-with-mana) | 1 | 10409 | replacement |
+| [enters-tapped-by-who-played-it](#enters-tapped-by-who-played-it) | 1 | 14873 | static |
 | [enters-with-counter-of-choice](#enters-with-counter-of-choice) | 1 | 9492 | replacement |
 | [enters-with-counters-equal-to-source-toughness](#enters-with-counters-equal-to-source-toughness) | 1 | 1905 | value |
 | [enters-with-counters-of-each-kind-on-source](#enters-with-counters-of-each-kind-on-source) | 1 | 21605 | static_effect |
@@ -418,6 +420,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [sandbox-resolve-own-triggers](#sandbox-resolve-own-triggers) | 1 | 13330 | engine |
 | [scavenge](#scavenge) | 1 | 11499 | static_effect |
 | [search-aura-attached](#search-aura-attached) | 1 | 10579 | op |
+| [search-onto-battlefield-under-target-player](#search-onto-battlefield-under-target-player) | 1 | 9642 | op |
 | [search-opponent-chooses](#search-opponent-chooses) | 1 | 1971 | decision |
 | [secret-number-guess](#secret-number-guess) | 1 | 13375 | decision |
 | [self-bounce-playable-gate](#self-bounce-playable-gate) | 1 | 10013 | engine |
@@ -430,6 +433,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [shares-card-type-with-sacrificed](#shares-card-type-with-sacrificed) | 1 | 291 | selector |
 | [shares-mana-value-with](#shares-mana-value-with) | 1 | 11266 | selector |
 | [single-target-spell-restriction](#single-target-spell-restriction) | 1 | 1562 | selector |
+| [sneak](#sneak) | 1 | 19895 | keyword |
 | [soulbond-paired-trigger](#soulbond-paired-trigger) | 1 | 10852 | selector |
 | [source-bound-cant-attack-or-block](#source-bound-cant-attack-or-block) | 1 | 8222 | engine |
 | [source-filtered-damage-shield](#source-filtered-damage-shield) | 1 | 3089 | op |
@@ -445,6 +449,7 @@ Clear the top entry with `/extend-dsl <capability>`, then re-run
 | [stun-counters-cant-be-removed](#stun-counters-cant-be-removed) | 1 | 3452 | static_effect |
 | [sunburst](#sunburst) | 1 | 3735 | keyword |
 | [suspend-itself-on-cast](#suspend-itself-on-cast) | 1 | 14357 | op |
+| [tapped-for-part-of-a-group](#tapped-for-part-of-a-group) | 1 | 20626 | op |
 | [target-player-dealt-combat-damage-by](#target-player-dealt-combat-damage-by) | 1 | 3240 | selector |
 | [targets-only-single](#targets-only-single) | 1 | 13586 | trigger_event |
 | [targets-share-characteristic](#targets-share-characteristic) | 1 | 4421 | selector |
@@ -1527,6 +1532,28 @@ Blocks **3** cards.
 
 </details>
 
+## revolt
+
+Blocks **3** cards.
+
+- **(value)** a per-turn tracker of permanents that left the battlefield under a player's control this turn (any destination: graveyard, exile, hand, library; tokens included), readable as a value such as permanents_left_battlefield_this_turn for 'you', so an end_step trigger's intervening-if condition can test it
+  <br>Why the existing vocabulary won't do: value_keys has permanents_entered_this_turn, creatures_died_this_turn and permanents_to_graveyard_this_turn, but nothing counts permanents that left to exile, hand or library (or tokens that ceased to exist); permanents_to_graveyard_this_turn would miss bounce, flicker and exile and so changes the card. condition_keys has no revolt flag, and has_turn_flag reads flags set by an effect, not zone-change history
+- **(value)** a per-turn tracker of permanents that left the battlefield under a player's control this turn (any destination: graveyard, exile, hand, library; tokens included), readable as a condition or value such as permanents_left_battlefield_this_turn for 'you', so an end_step trigger's intervening-if can test it
+  <br>Why the existing vocabulary won't do: value_keys has permanents_entered_this_turn, creatures_died_this_turn and permanents_to_graveyard_this_turn, but nothing counts permanents that left to exile or hand (or tokens that ceased to exist); permanents_to_graveyard_this_turn would miss flicker/bounce/exile and so changes the card. condition_keys has no revolt flag, and has_turn_flag reads flags set on the source, not a zone-change history
+- **(value)** a value (revolt) that a permanent the player controlled left the battlefield this turn, whatever it was and wherever it went
+  <br>Why the existing vocabulary won't do: the turn ledger counts creatures that died and permanents that entered, but nothing counts every permanent that left
+
+<details><summary>Cards waiting on this</summary>
+
+- **Call for Unity** (rank 8154) — `call_for_unity`
+  - Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a unity counter on this enchantment
+- **Aid from the Cowl** (rank 10755) — `aid_from_the_cowl`
+  - Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, reveal the top card of your library. If it's a permanent card, you may put it onto the battlefield. Otherwise, you may put it on the bottom of your library
+- **Deadeye Harpooner** (rank 23523) — `deadeye_harpooner`
+  - Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, destroy target tapped creature an opponent controls.
+
+</details>
+
 ## secret-choice
 
 Blocks **3** cards.
@@ -2177,24 +2204,6 @@ Blocks **2** cards.
   - Whenever you cast a spell, each opponent reveals cards from the top of their library until they reveal a land card, then puts those cards into their graveyard.
 - **Mind Grind** (rank 5575) — `mind_grind`
   - Each opponent reveals cards from the top of their library until they reveal X land cards, then puts all cards revealed this way into their graveyard.
-
-</details>
-
-## revolt
-
-Blocks **2** cards.
-
-- **(value)** a per-turn tracker of permanents that left the battlefield under a player's control this turn (any destination: graveyard, exile, hand, library; tokens included), readable as a value such as permanents_left_battlefield_this_turn for 'you', so an end_step trigger's intervening-if condition can test it
-  <br>Why the existing vocabulary won't do: value_keys has permanents_entered_this_turn, creatures_died_this_turn and permanents_to_graveyard_this_turn, but nothing counts permanents that left to exile, hand or library (or tokens that ceased to exist); permanents_to_graveyard_this_turn would miss bounce, flicker and exile and so changes the card. condition_keys has no revolt flag, and has_turn_flag reads flags set by an effect, not zone-change history
-- **(value)** a per-turn tracker of permanents that left the battlefield under a player's control this turn (any destination: graveyard, exile, hand, library; tokens included), readable as a condition or value such as permanents_left_battlefield_this_turn for 'you', so an end_step trigger's intervening-if can test it
-  <br>Why the existing vocabulary won't do: value_keys has permanents_entered_this_turn, creatures_died_this_turn and permanents_to_graveyard_this_turn, but nothing counts permanents that left to exile or hand (or tokens that ceased to exist); permanents_to_graveyard_this_turn would miss flicker/bounce/exile and so changes the card. condition_keys has no revolt flag, and has_turn_flag reads flags set on the source, not a zone-change history
-
-<details><summary>Cards waiting on this</summary>
-
-- **Call for Unity** (rank 8154) — `call_for_unity`
-  - Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, put a unity counter on this enchantment
-- **Aid from the Cowl** (rank 10755) — `aid_from_the_cowl`
-  - Revolt — At the beginning of your end step, if a permanent left the battlefield under your control this turn, reveal the top card of your library. If it's a permanent card, you may put it onto the battlefield. Otherwise, you may put it on the bottom of your library
 
 </details>
 
@@ -3593,6 +3602,20 @@ Blocks **1** card.
 
 </details>
 
+## copy-attached-to-another-object
+
+Blocks **1** card.
+
+- **(op)** copy_permanent taking `attached_to`, so a token copy of an Aura or Equipment enters attached to a chosen permanent
+  <br>Why the existing vocabulary won't do: create_token has attached_to and copy_permanent does not. Attaching after the copy enters would have an Aura enter attached to nothing
+
+<details><summary>Cards waiting on this</summary>
+
+- **Stangg, Echo Warrior** (rank 15447) — `stangg_echo_warrior`
+  - Whenever Stangg attacks, create Stangg Twin, a legendary 3/4 red and green Human Warrior creature token. It enters tapped and attacking. For each Aura and Equipment attached to Stangg, create a token that's a copy of it attached to Stangg Twin. Sacrifice all tokens created this way at the beginning of the next end step.
+
+</details>
+
 ## copy-from-last-known-information
 
 Blocks **1** card.
@@ -4382,6 +4405,20 @@ Blocks **1** card.
 
 - **Primeval Spawn** (rank 10409) — `primeval_spawn`
   - If this creature would enter and it wasn't cast or no mana was spent to cast it, exile it instead.
+
+</details>
+
+## enters-tapped-by-who-played-it
+
+Blocks **1** card.
+
+- **(static)** an enters_tapped static that applies to creatures an opponent played, not to every creature an opponent controls
+  <br>Why the existing vocabulary won't do: `affects` reads the controller. A creature token, or one returned from a graveyard, was not played and would enter tapped too
+
+<details><summary>Cards waiting on this</summary>
+
+- **Uphill Battle** (rank 14873) — `uphill_battle`
+  - Creatures played by your opponents enter tapped.
 
 </details>
 
@@ -7127,6 +7164,20 @@ Blocks **1** card.
 
 </details>
 
+## search-onto-battlefield-under-target-player
+
+Blocks **1** card.
+
+- **(op)** search_library with destination battlefield taking `controller`, so the found card enters under a target player's control
+  <br>Why the existing vocabulary won't do: search_library has `player` and `searcher`, and both put the card under the control of the player whose library it came from
+
+<details><summary>Cards waiting on this</summary>
+
+- **Yavimaya Dryad** (rank 9642) — `yavimaya_dryad`
+  - When this creature enters, you may search your library for a Forest card, put it onto the battlefield tapped under target player's control, then shuffle.
+
+</details>
+
 ## search-opponent-chooses
 
 Blocks **1** card.
@@ -7299,6 +7350,20 @@ Blocks **1** card.
 
 - **Misdirection** (rank 1562) — `misdirection`
   - Change the target of target spell with a single target.
+
+</details>
+
+## sneak
+
+Blocks **1** card.
+
+- **(keyword)** sneak: an alternative cost, castable only in the declare blockers step, that also returns an unblocked attacker you control to hand, after which the creature enters tapped and attacking
+  <br>Why the existing vocabulary won't do: ninjutsu puts a card onto the battlefield from hand without casting it, so nothing that sees a spell cast would see it
+
+<details><summary>Cards waiting on this</summary>
+
+- **Foot Ninjas** (rank 19895) — `foot_ninjas`
+  - Sneak {3}{W/B}
 
 </details>
 
@@ -7515,6 +7580,20 @@ Blocks **1** card.
 
 - **Rory Williams** (rank 14357) — `rory_williams`
   - The Last Centurion — When you cast this spell from anywhere other than exile, exile it with three time counters on it. It gains suspend. Then investigate. (Create a Clue token. It's an artifact with "{2}, Sacrifice this token: Draw a card.")
+
+</details>
+
+## tapped-for-part-of-a-group
+
+Blocks **1** card.
+
+- **(op)** put_onto_battlefield taking a filter for `tapped`, so a returned land enters tapped and the rest untapped in one event
+  <br>Why the existing vocabulary won't do: `tapped` is true or false for the whole op, and two ops would have the lands and the other cards enter at different times
+
+<details><summary>Cards waiting on this</summary>
+
+- **Silver Surfer, Cosmic Voyager** (rank 20626) — `silver_surfer_cosmic_voyager`
+  - When Silver Surfer enters, exile any number of other target permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step. If a land enters this way, it enters tapped.
 
 </details>
 

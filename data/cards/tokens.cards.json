@@ -362,6 +362,29 @@
       ]
     },
     {
+      "id": "bird_2_2_b_flying",
+      "name": "Bird Token",
+      "oracle_text": "2/2 black Bird creature token with flying.",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Bird"
+      ],
+      "power": 2,
+      "toughness": 2,
+      "colors": [
+        "B"
+      ],
+      "color_identity": [
+        "B"
+      ],
+      "is_token": true,
+      "keywords": [
+        "flying"
+      ]
+    },
+    {
       "id": "bird_2_2_u_flying",
       "name": "Bird Token",
       "oracle_text": "2/2 blue Bird creature token with flying.",
@@ -6901,6 +6924,102 @@
           "affects": {
             "self_only": true
           }
+        }
+      ]
+    },
+    {
+      "id": "ragavan_2_1_r",
+      "name": "Ragavan",
+      "oracle_text": "Ragavan, a legendary 2/1 red Monkey creature token.",
+      "types": [
+        "Creature"
+      ],
+      "supertypes": [
+        "Legendary"
+      ],
+      "subtypes": [
+        "Monkey"
+      ],
+      "power": 2,
+      "toughness": 1,
+      "colors": [
+        "R"
+      ],
+      "color_identity": [
+        "R"
+      ],
+      "is_token": true
+    },
+    {
+      "id": "ally_1_1_w",
+      "name": "Ally Token",
+      "oracle_text": "1/1 white Ally creature token.",
+      "types": [
+        "Creature"
+      ],
+      "subtypes": [
+        "Ally"
+      ],
+      "power": 1,
+      "toughness": 1,
+      "colors": [
+        "W"
+      ],
+      "color_identity": [
+        "W"
+      ],
+      "is_token": true
+    },
+    {
+      "id": "mutavault_token",
+      "name": "Mutavault",
+      "oracle_text": "{T}: Add {C}.\n{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land.",
+      "types": [
+        "Land"
+      ],
+      "colors": [],
+      "color_identity": [],
+      "is_token": true,
+      "abilities": [
+        {
+          "cost": {
+            "tap": true
+          },
+          "effects": [
+            {
+              "mana": "{C}",
+              "op": "add_mana"
+            }
+          ],
+          "is_mana_ability": true,
+          "kind": "activated",
+          "text": "{T}: Add {C}."
+        },
+        {
+          "cost": {
+            "mana": "{1}"
+          },
+          "effects": [
+            {
+              "objects": {
+                "self_only": true,
+                "zone": "battlefield"
+              },
+              "op": "animate",
+              "power": {
+                "const": 2
+              },
+              "subtypes": "all_creature_types",
+              "toughness": {
+                "const": 2
+              },
+              "types": [
+                "Creature"
+              ]
+            }
+          ],
+          "kind": "activated",
+          "text": "{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land."
         }
       ]
     }

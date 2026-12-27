@@ -273,6 +273,58 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "count": {
+                  "any_types": [
+                    "Artifact",
+                    "Creature"
+                  ],
+                  "controller": "you",
+                  "tapped": true,
+                  "zone": "battlefield"
+                }
+              },
+              "op": "create_token",
+              "token": "ally_1_1_w"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever Aang and Katara enter or attack, create X 1/1 white Ally creature tokens, where X is the number of tapped artifacts and/or creatures you control.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "amount": {
+                "count": {
+                  "any_types": [
+                    "Artifact",
+                    "Creature"
+                  ],
+                  "controller": "you",
+                  "tapped": true,
+                  "zone": "battlefield"
+                }
+              },
+              "op": "create_token",
+              "token": "ally_1_1_w"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever Aang and Katara enter or attack, create X 1/1 white Ally creature tokens, where X is the number of tapped artifacts and/or creatures you control.",
+          "trigger": {
+            "event": "attacks",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G",
         "U",
@@ -288,11 +340,6 @@
       "name": "Aang and Katara",
       "oracle_text": "Whenever Aang and Katara enter or attack, create X 1/1 white Ally creature tokens, where X is the number of tapped artifacts and/or creatures you control.",
       "power": 5,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -9642,17 +9689,33 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "binding": "subject"
+              },
+              "op": "untap"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever a permanent you control enters tapped, untap it.",
+          "trigger": {
+            "controller": "you",
+            "event": "permanent_enters",
+            "filter": {
+              "tapped": true
+            }
+          }
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "amulet_of_vigor",
       "mana_cost": "{1}",
       "name": "Amulet of Vigor",
       "oracle_text": "Whenever a permanent you control enters tapped, untap it.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Artifact"
@@ -13905,6 +13968,46 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "types": [
+                    "Land"
+                  ],
+                  "zone": "hand"
+                }
+              },
+              "effects": [
+                {
+                  "objects": {
+                    "chooser": "controller",
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "hand"
+                  },
+                  "op": "put_onto_battlefield",
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Put a land card from your hand onto the battlefield tapped?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, you may put a land card from your hand onto the battlefield tapped.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -13919,11 +14022,6 @@
       "name": "Arboreal Grazer",
       "oracle_text": "Reach\nWhen this creature enters, you may put a land card from your hand onto the battlefield tapped.",
       "power": 0,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Sloth",
@@ -16918,6 +17016,26 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "powerstone_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped Powerstone token.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -16929,11 +17047,6 @@
       "name": "Argothian Opportunist",
       "oracle_text": "When this creature enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -35230,6 +35343,18 @@
           "trigger": {
             "event": "spell_cast"
           }
+        },
+        {
+          "affects": {
+            "any_types": [
+              "Artifact",
+              "Creature"
+            ],
+            "controller": "opponent"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Artifacts and creatures your opponents control enter tapped."
         }
       ],
       "color_identity": [
@@ -35242,11 +35367,6 @@
       "mana_cost": "{1}{W}",
       "name": "Blind Obedience",
       "oracle_text": "Extort (Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain that much life.)\nArtifacts and creatures your opponents control enter tapped.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Enchantment"
@@ -47839,6 +47959,41 @@
         "B",
         "U"
       ],
+      "grantable_abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "destroy"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "min_count": 0,
+              "selector": {
+                "controller": "any",
+                "exclude_self": true,
+                "shares_a_name_with": "subject",
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this creature enters, destroy up to one other target creature with the same name as this creature.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "id": "callidus_assassin",
       "keywords": [
         "flash"
@@ -47849,7 +48004,19 @@
       "power": 3,
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "copying": {
+            "types": [
+              "Creature"
+            ],
+            "zone": "battlefield"
+          },
+          "event": "self_enters_as_copy",
+          "except_": {
+            "add_abilities": [
+              0
+            ]
+          },
+          "tapped": true
         }
       ],
       "source": "auto",
@@ -59911,6 +60078,93 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "subtypes": [
+                      "Plains"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a Plains card?"
+            },
+            {
+              "condition": {
+                "cmp": ">",
+                "left": {
+                  "max_count_of": {
+                    "objects": {
+                      "types": [
+                        "Land"
+                      ],
+                      "zone": "battlefield"
+                    },
+                    "player": "each_opponent"
+                  }
+                },
+                "right": {
+                  "lands_you_control": true
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "effects": [
+                    {
+                      "count": 1,
+                      "destination": "battlefield",
+                      "op": "search_library",
+                      "player": "you",
+                      "selector": {
+                        "subtypes": [
+                          "Plains"
+                        ]
+                      },
+                      "tapped": true
+                    }
+                  ],
+                  "op": "may",
+                  "prompt": "Search your library for a Plains card?"
+                }
+              ]
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.",
+          "trigger": {
+            "condition": {
+              "cmp": ">",
+              "left": {
+                "max_count_of": {
+                  "objects": {
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "player": "each_opponent"
+                }
+              },
+              "right": {
+                "lands_you_control": true
+              }
+            },
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -59925,11 +60179,6 @@
       "name": "Claim Jumper",
       "oracle_text": "Vigilance\nWhen this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card and put it onto the battlefield tapped. Then if an opponent controls more lands than you, repeat this process once. If you search your library this way, shuffle.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Rabbit",
@@ -79829,33 +80078,6 @@
     },
     {
       "color_identity": [
-        "W"
-      ],
-      "colors": [
-        "W"
-      ],
-      "id": "deadeye_harpooner",
-      "mana_cost": "{2}{W}",
-      "name": "Deadeye Harpooner",
-      "oracle_text": "Revolt — When this creature enters, if a permanent left the battlefield under your control this turn, destroy target tapped creature an opponent controls.",
-      "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
-      "source": "auto",
-      "subtypes": [
-        "Dwarf",
-        "Warrior"
-      ],
-      "toughness": 2,
-      "types": [
-        "Creature"
-      ]
-    },
-    {
-      "color_identity": [
         "B",
         "G"
       ],
@@ -82078,6 +82300,60 @@
       "vanishing": 3
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "condition": {
+                "not": {
+                  "has_turn_flag": "mold_earth_searched"
+                }
+              },
+              "op": "if",
+              "then": [
+                {
+                  "effects": [
+                    {
+                      "count": 1,
+                      "destination": "battlefield",
+                      "op": "search_library",
+                      "player": "you",
+                      "selector": {
+                        "subtypes": [
+                          "Plains"
+                        ]
+                      },
+                      "tapped": true
+                    },
+                    {
+                      "flag": "mold_earth_searched",
+                      "objects": {
+                        "self_only": true
+                      },
+                      "op": "set_turn_flag"
+                    }
+                  ],
+                  "op": "may",
+                  "prompt": "Search your library for a Plains card?"
+                }
+              ]
+            }
+          ],
+          "kind": "triggered",
+          "text": "Mold Earth — Whenever one or more lands enter under an opponent's control without being played, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle. Do this only once each turn.",
+          "trigger": {
+            "batched": true,
+            "controller": "opponent",
+            "event": "permanent_enters",
+            "filter": {
+              "types": [
+                "Land"
+              ]
+            },
+            "not_cause": "land_drop"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -82092,11 +82368,6 @@
       "name": "Deep Gnome Terramancer",
       "oracle_text": "Flash\nMold Earth — Whenever one or more lands enter under an opponent's control without being played, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle. Do this only once each turn.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Gnome",
@@ -96398,7 +96669,20 @@
       "oracle_text": "You may have this land enter tapped as a copy of any land card in a graveyard, except it's a Cave in addition to its other types.\n{T}: Add {C}.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "copying": {
+            "controller": "any",
+            "types": [
+              "Land"
+            ],
+            "zone": "graveyard"
+          },
+          "event": "self_enters_as_copy",
+          "except_": {
+            "add_subtypes": [
+              "Cave"
+            ]
+          },
+          "tapped": true
         }
       ],
       "source": "auto",
@@ -100340,6 +100624,52 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "supertypes": [
+                    "Basic"
+                  ],
+                  "types": [
+                    "Land"
+                  ],
+                  "zone": "hand"
+                }
+              },
+              "effects": [
+                {
+                  "objects": {
+                    "chooser": "controller",
+                    "controller": "you",
+                    "count": 1,
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "hand"
+                  },
+                  "op": "put_onto_battlefield",
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Put a basic land card from your hand onto the battlefield tapped?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -100351,11 +100681,6 @@
       "name": "Elvish Pioneer",
       "oracle_text": "When this creature enters, you may put a basic land card from your hand onto the battlefield tapped.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Elf",
@@ -119938,54 +120263,6 @@
       ]
     },
     {
-      "abilities": [
-        {
-          "effects": [
-            {
-              "amount": {
-                "const": 3
-              },
-              "op": "gain_life",
-              "player": "you"
-            }
-          ],
-          "kind": "triggered",
-          "text": "When this creature enters, you gain 3 life",
-          "trigger": {
-            "event": "self_enters",
-            "source": "self"
-          }
-        }
-      ],
-      "color_identity": [
-        "B",
-        "W"
-      ],
-      "colors": [
-        "B",
-        "W"
-      ],
-      "id": "foot_ninjas",
-      "mana_cost": "{4}{W/B}{W/B}",
-      "name": "Foot Ninjas",
-      "oracle_text": "Sneak {3}{W/B} (You may cast this spell for {3}{W/B} if you also return an unblocked attacker you control to hand during the declare blockers step. It enters tapped and attacking.)\nWhen this creature enters, you gain 3 life.",
-      "power": 5,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
-      "source": "auto",
-      "subtypes": [
-        "Human",
-        "Ninja"
-      ],
-      "toughness": 5,
-      "types": [
-        "Creature"
-      ]
-    },
-    {
       "color_identity": [
         "W"
       ],
@@ -123423,6 +123700,21 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "any_types": [
+              "Artifact",
+              "Creature",
+              "Land"
+            ],
+            "controller": "opponent"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Artifacts, creatures, and lands your opponents control enter tapped."
+        }
+      ],
       "color_identity": [
         "U"
       ],
@@ -123433,11 +123725,6 @@
       "mana_cost": "{3}{U}",
       "name": "Frozen Aether",
       "oracle_text": "Artifacts, creatures, and lands your opponents control enter tapped.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Enchantment"
@@ -140022,6 +140309,33 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "count": {
+                  "controller": "you",
+                  "exclude_self": true,
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "battlefield"
+                }
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "powerstone_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped Powerstone token for each other creature you control.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -140033,11 +140347,6 @@
       "name": "Great Desert Prospector",
       "oracle_text": "When this creature enters, create a tapped Powerstone token for each other creature you control. (They're artifacts with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -144115,6 +144424,53 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "draw",
+              "player": "you"
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "types": [
+                    "Land"
+                  ],
+                  "zone": "hand"
+                }
+              },
+              "effects": [
+                {
+                  "objects": {
+                    "chooser": "controller",
+                    "controller": "you",
+                    "count": 1,
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "hand"
+                  },
+                  "op": "put_onto_battlefield",
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Put a land card from your hand onto the battlefield tapped?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, draw a card, then you may put a land card from your hand onto the battlefield tapped.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "h_e_r_b_i_e_scout_unit",
@@ -144125,11 +144481,6 @@
       "name": "H.E.R.B.I.E. Scout Unit",
       "oracle_text": "Flying\nWhen this creature enters, draw a card, then you may put a land card from your hand onto the battlefield tapped.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Robot",
@@ -150205,6 +150556,59 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "exile",
+              "until_leaves": true
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this creature enters, exile target tapped creature an opponent controls until this creature leaves the battlefield.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "controller": "owner",
+              "objects": {
+                "controller": "any",
+                "exiled_with": "self",
+                "zone": "exile"
+              },
+              "op": "put_onto_battlefield"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, exile target tapped creature an opponent controls until this creature leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "henchbots",
@@ -150212,11 +150616,6 @@
       "name": "Henchbots",
       "oracle_text": "When this creature enters, exile target tapped creature an opponent controls until this creature leaves the battlefield.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Robot"
@@ -157657,6 +158056,55 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "condition": {
+                "cmp": ">=",
+                "left": {
+                  "count": {
+                    "controller": "you",
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "graveyard"
+                  }
+                },
+                "right": {
+                  "const": 2
+                }
+              },
+              "else": [
+                {
+                  "amount": {
+                    "const": 2
+                  },
+                  "op": "mill",
+                  "player": "you"
+                }
+              ],
+              "op": "if",
+              "then": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "op": "create_token",
+                  "tapped": true,
+                  "token": "villain_2_1_b_menace"
+                }
+              ]
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped 2/1 black Villain creature token with menace if there are two or more creature cards in your graveyard. Otherwise, mill two cards.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "B"
       ],
@@ -157668,11 +158116,6 @@
       "name": "HYDRA Troopers",
       "oracle_text": "When this creature enters, create a tapped 2/1 black Villain creature token with menace if there are two or more creature cards in your graveyard. Otherwise, mill two cards. (Put the top two cards of your library into your graveyard.)",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -160102,6 +160545,19 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "controller": "opponent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Creatures your opponents control enter tapped."
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -160113,11 +160569,6 @@
       "name": "Imposing Sovereign",
       "oracle_text": "Creatures your opponents control enter tapped.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -175027,6 +175478,41 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "as": "ragavan",
+              "attacking": true,
+              "op": "create_token",
+              "tapped": true,
+              "token": "ragavan_2_1_r"
+            },
+            {
+              "effects": [
+                {
+                  "objects": {
+                    "binding": "ragavan"
+                  },
+                  "op": "exile"
+                }
+              ],
+              "op": "delay",
+              "step": "end_of_combat",
+              "text": "Exile that token at end of combat."
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever Kari Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token. Ragavan enters tapped and attacking. Exile that token at end of combat.",
+          "trigger": {
+            "event": "attacks",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "R"
       ],
@@ -175042,11 +175528,6 @@
       "name": "Kari Zev, Skyship Raider",
       "oracle_text": "First strike, menace\nWhenever Kari Zev attacks, create Ragavan, a legendary 2/1 red Monkey creature token. Ragavan enters tapped and attacking. Exile that token at end of combat.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -180480,6 +180961,19 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "controller": "opponent",
+            "types": [
+              "Creature"
+            ]
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Creatures your opponents control enter tapped."
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -180494,11 +180988,6 @@
       "name": "Kinjalli's Sunwing",
       "oracle_text": "Flying\nCreatures your opponents control enter tapped.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Dinosaur"
@@ -181318,6 +181807,21 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "any_types": [
+              "Artifact",
+              "Creature",
+              "Land"
+            ],
+            "controller": "opponent"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Artifacts, creatures, and lands your opponents control enter tapped."
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -181328,11 +181832,6 @@
       "mana_cost": "{3}{W}",
       "name": "Kismet",
       "oracle_text": "Artifacts, creatures, and lands your opponents control enter tapped.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Enchantment"
@@ -183269,6 +183768,26 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "powerstone_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped Powerstone token.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "U"
       ],
@@ -183284,11 +183803,6 @@
       "name": "Koilos Roc",
       "oracle_text": "Flash\nFlying\nWhen this creature enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Bird"
@@ -183890,6 +184404,36 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "subtypes": [
+                      "Plains"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a Plains card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -183901,11 +184445,6 @@
       "name": "Kor Cartographer",
       "oracle_text": "When this creature enters, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Kor",
@@ -187912,6 +188451,45 @@
           "is_mana_ability": true,
           "kind": "activated",
           "text": "{T}: Add {W} or {B}."
+        },
+        {
+          "active_zones": [
+            "graveyard"
+          ],
+          "cost": {
+            "exile_from_graveyard": {
+              "count": 1,
+              "self_only": true
+            },
+            "mana": "{3}{W}{B}"
+          },
+          "effects": [
+            {
+              "controller": "you",
+              "except_": {
+                "add_subtypes": [
+                  "Zombie"
+                ],
+                "colors": [
+                  "B"
+                ],
+                "power": 4,
+                "toughness": 4,
+                "types": [
+                  "Creature"
+                ]
+              },
+              "objects": {
+                "controller": "any",
+                "self_only": true,
+                "zone": "exile"
+              },
+              "op": "copy_permanent"
+            }
+          ],
+          "kind": "activated",
+          "sorcery_speed_only": true,
+          "text": "Eternalize {3}{W}{B} ({3}{W}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a 4/4 black Zombie creature and loses all other card types. Eternalize only as a sorcery. And don't forget it still enters tapped!)"
         }
       ],
       "color_identity": [
@@ -193059,6 +193637,49 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "cards_discarded_this_turn": "you"
+              },
+              "as": "laser_tokens",
+              "attacking": true,
+              "controller": "you",
+              "except_": {
+                "remove_supertypes": [
+                  "Legendary"
+                ]
+              },
+              "objects": {
+                "self_only": true
+              },
+              "op": "copy_permanent",
+              "tapped": true
+            },
+            {
+              "effects": [
+                {
+                  "objects": {
+                    "binding": "laser_tokens"
+                  },
+                  "op": "exile"
+                }
+              ],
+              "op": "delay",
+              "step": "end_step",
+              "text": "Exile the tokens at the beginning of the next end step."
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.",
+          "trigger": {
+            "event": "attacks",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "R"
       ],
@@ -193073,11 +193694,6 @@
       "name": "Living Laser",
       "oracle_text": "Haste\nWhenever Living Laser attacks, for each card you've discarded this turn, create a token that's a copy of Living Laser, except the token isn't legendary. The tokens enter tapped and attacking. Exile the tokens at the beginning of the next end step.",
       "power": 4,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Elemental",
@@ -194824,6 +195440,26 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "treasure_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped Treasure token.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "long_bodied_grey_dog",
@@ -194835,11 +195471,6 @@
       "name": "Long-Bodied Grey Dog",
       "oracle_text": "Flash\nReach\nWhen this creature enters, create a tapped Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Dog"
@@ -197185,6 +197816,21 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "any_types": [
+              "Artifact",
+              "Creature",
+              "Land"
+            ],
+            "controller": "opponent"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Artifacts, creatures, and lands your opponents control enter tapped."
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -197196,11 +197842,6 @@
       "name": "Loxodon Gatekeeper",
       "oracle_text": "Artifacts, creatures, and lands your opponents control enter tapped.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Elephant",
@@ -197628,6 +198269,53 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "count": 1,
+              "destination": "battlefield",
+              "op": "search_library",
+              "player": "you",
+              "selector": {
+                "subtypes": [
+                  "Plains"
+                ],
+                "supertypes": [
+                  "Basic"
+                ],
+                "types": [
+                  "Land"
+                ]
+              },
+              "tapped": true
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "condition": {
+              "cmp": ">",
+              "left": {
+                "max_count_of": {
+                  "objects": {
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "player": "each_opponent"
+                }
+              },
+              "right": {
+                "lands_you_control": true
+              }
+            },
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -197642,11 +198330,6 @@
       "name": "Loyal Warhound",
       "oracle_text": "Vigilance\nWhen this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Dog"
@@ -215972,6 +216655,42 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 4
+              },
+              "objects": {
+                "target": "t1"
+              },
+              "op": "damage"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When Momo enters, he deals 4 damage to target tapped creature an opponent controls.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -215986,11 +216705,6 @@
       "name": "Momo, Rambunctious Rascal",
       "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen Momo enters, he deals 4 damage to target tapped creature an opponent controls.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Lemur",
@@ -220113,6 +220827,24 @@
           "kind": "static",
           "subtypes": "all_creature_types",
           "text": "Changeling"
+        },
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "mutavault_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped Mutavault token.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
         }
       ],
       "color_identity": [
@@ -220126,11 +220858,6 @@
       "name": "Mutable Explorer",
       "oracle_text": "Changeling (This card is every creature type.)\nWhen this creature enters, create a tapped Mutavault token. (It's a land with \"{T}: Add {C}\" and \"{1}: This token becomes a 2/2 creature with all creature types until end of turn. It's still a land.\")",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Shapeshifter"
@@ -226208,6 +226935,87 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "draw",
+              "player": "you"
+            },
+            {
+              "condition": {
+                "exists": {
+                  "controller": "you",
+                  "mana_value": {
+                    "op": "<=",
+                    "value": {
+                      "const": 3
+                    }
+                  },
+                  "types": [
+                    "Creature"
+                  ],
+                  "zone": "hand"
+                }
+              },
+              "effects": [
+                {
+                  "as": "recruit",
+                  "attacking": true,
+                  "objects": {
+                    "chooser": "controller",
+                    "controller": "you",
+                    "count": 1,
+                    "mana_value": {
+                      "op": "<=",
+                      "value": {
+                        "const": 3
+                      }
+                    },
+                    "types": [
+                      "Creature"
+                    ],
+                    "zone": "hand"
+                  },
+                  "op": "put_onto_battlefield",
+                  "tapped": true
+                },
+                {
+                  "keywords": [
+                    "indestructible"
+                  ],
+                  "objects": {
+                    "binding": "recruit"
+                  },
+                  "op": "grant_keyword"
+                }
+              ],
+              "op": "may",
+              "prompt": "Put a creature card with mana value 3 or less from your hand onto the battlefield tapped and attacking?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever a creature you control attacks alone, draw a card. Then you may put a creature card with mana value 3 or less from your hand onto the battlefield. It enters tapped and attacking and gains indestructible until end of turn.",
+          "trigger": {
+            "condition": {
+              "cmp": "==",
+              "left": {
+                "count": {
+                  "binding": "attackers"
+                }
+              },
+              "right": {
+                "const": 1
+              }
+            },
+            "controller": "you",
+            "event": "you_attack"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -226222,11 +227030,6 @@
       "name": "Nick Fury, Spymaster",
       "oracle_text": "First strike\nWhenever a creature you control attacks alone, draw a card. Then you may put a creature card with mana value 3 or less from your hand onto the battlefield. It enters tapped and attacking and gains indestructible until end of turn.",
       "power": 4,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -234047,6 +234850,50 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "effects": [
+                    {
+                      "count": 1,
+                      "destination": "battlefield",
+                      "op": "search_library",
+                      "player": {
+                        "binding": "each_player"
+                      },
+                      "selector": {
+                        "supertypes": [
+                          "Basic"
+                        ],
+                        "types": [
+                          "Land"
+                        ]
+                      },
+                      "tapped": true
+                    }
+                  ],
+                  "op": "may",
+                  "player": {
+                    "binding": "each_player"
+                  },
+                  "prompt": "Search your library for a basic land card?"
+                }
+              ],
+              "op": "for_each_player",
+              "players": "each_opponent"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, each opponent may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -234058,11 +234905,6 @@
       "name": "Old-Growth Dryads",
       "oracle_text": "When this creature enters, each opponent may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Dryad"
@@ -235054,6 +235896,39 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a basic land card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -235065,11 +235940,6 @@
       "name": "Ondu Giant",
       "oracle_text": "When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Giant",
@@ -236483,17 +237353,22 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "controller": "any"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Permanents enter tapped."
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "orb_of_dreams",
       "mana_cost": "{3}",
       "name": "Orb of Dreams",
       "oracle_text": "Permanents enter tapped.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Artifact"
@@ -243214,6 +244089,40 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "return_to_hand"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "optional": true,
+              "selector": {
+                "controller": "any",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this creature enters, return up to one target tapped creature to its owner's hand.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "U"
       ],
@@ -243225,11 +244134,6 @@
       "name": "Peerless Ropemaster",
       "oracle_text": "When this creature enters, return up to one target tapped creature to its owner's hand.",
       "power": 4,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -252362,6 +253266,70 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a basic land card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a basic land card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "attacks",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -252376,11 +253344,6 @@
       "name": "Primeval Herald",
       "oracle_text": "Trample (This creature can deal excess combat damage to the player or planeswalker it's attacking.)\nWhenever this creature enters or attacks, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Elf",
@@ -252450,6 +253413,64 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 2,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for up to two land cards?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 2,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for up to two land cards?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "attacks",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -252464,11 +253485,6 @@
       "name": "Primeval Titan",
       "oracle_text": "Trample\nWhenever this creature enters or attacks, you may search your library for up to two land cards, put them onto the battlefield tapped, then shuffle.",
       "power": 6,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Giant"
@@ -253506,6 +254522,75 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "active_zones": [
+            "graveyard"
+          ],
+          "effects": [
+            {
+              "effects": [
+                {
+                  "controller": "you",
+                  "destination": "battlefield",
+                  "objects": {
+                    "self_only": true,
+                    "zone": "graveyard"
+                  },
+                  "op": "return_from_graveyard",
+                  "tapped": true
+                }
+              ],
+              "op": "delay",
+              "step": "end_step",
+              "text": "Return this card from your graveyard to the battlefield tapped."
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever a creature enters, if it entered from your graveyard or you cast it from your graveyard, return this card from your graveyard to the battlefield tapped at the beginning of the next end step.",
+          "trigger": {
+            "condition": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "entered_from": "graveyard"
+                    },
+                    {
+                      "exists": {
+                        "binding": "subject",
+                        "owner": "you"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "cast_from_graveyard": true,
+                      "of": "subject"
+                    },
+                    {
+                      "exists": {
+                        "binding": "subject",
+                        "controller": "you",
+                        "owner": "you"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "controller": "any",
+            "event": "permanent_enters",
+            "filter": {
+              "types": [
+                "Creature"
+              ]
+            }
+          }
+        }
+      ],
       "color_identity": [
         "B",
         "U"
@@ -253519,11 +254604,6 @@
       "name": "Prized Amalgam",
       "oracle_text": "Whenever a creature enters, if it entered from your graveyard or you cast it from your graveyard, return this card from your graveyard to the battlefield tapped at the beginning of the next end step.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Zombie"
@@ -258599,6 +259679,39 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a basic land card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -258610,11 +259723,6 @@
       "name": "Quirion Trailblazer",
       "oracle_text": "When this creature enters, you may search your library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Elf",
@@ -266493,6 +267601,146 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "birds",
+                  "controller": {
+                    "binding": "each_player"
+                  },
+                  "op": "create_token",
+                  "tapped": true,
+                  "token": "bird_2_2_b_flying"
+                },
+                {
+                  "duration": "permanent",
+                  "objects": {
+                    "binding": "birds"
+                  },
+                  "op": "goad"
+                }
+              ],
+              "op": "for_each_player",
+              "players": "each_player",
+              "starting_with": "you"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When Rendmaw enters and whenever you play a card with two or more card types, each player creates a tapped 2/2 black Bird creature token with flying. The tokens are goaded for the rest of the game. (They attack each combat if able and attack a player other than you if able.)",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "birds",
+                  "controller": {
+                    "binding": "each_player"
+                  },
+                  "op": "create_token",
+                  "tapped": true,
+                  "token": "bird_2_2_b_flying"
+                },
+                {
+                  "duration": "permanent",
+                  "objects": {
+                    "binding": "birds"
+                  },
+                  "op": "goad"
+                }
+              ],
+              "op": "for_each_player",
+              "players": "each_player",
+              "starting_with": "you"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When Rendmaw enters and whenever you play a card with two or more card types, each player creates a tapped 2/2 black Bird creature token with flying. The tokens are goaded for the rest of the game. (They attack each combat if able and attack a player other than you if able.)",
+          "trigger": {
+            "condition": {
+              "cmp": ">=",
+              "left": {
+                "distinct": {
+                  "objects": {
+                    "binding": "subject",
+                    "zone": "stack"
+                  },
+                  "of": "card_type"
+                }
+              },
+              "right": {
+                "const": 2
+              }
+            },
+            "controller": "you",
+            "event": "spell_cast"
+          }
+        },
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "amount": {
+                    "const": 1
+                  },
+                  "as": "birds",
+                  "controller": {
+                    "binding": "each_player"
+                  },
+                  "op": "create_token",
+                  "tapped": true,
+                  "token": "bird_2_2_b_flying"
+                },
+                {
+                  "duration": "permanent",
+                  "objects": {
+                    "binding": "birds"
+                  },
+                  "op": "goad"
+                }
+              ],
+              "op": "for_each_player",
+              "players": "each_player",
+              "starting_with": "you"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When Rendmaw enters and whenever you play a card with two or more card types, each player creates a tapped 2/2 black Bird creature token with flying. The tokens are goaded for the rest of the game. (They attack each combat if able and attack a player other than you if able.)",
+          "trigger": {
+            "condition": {
+              "cmp": ">=",
+              "left": {
+                "distinct": {
+                  "objects": {
+                    "binding": "subject",
+                    "zone": "battlefield"
+                  },
+                  "of": "card_type"
+                }
+              },
+              "right": {
+                "const": 2
+              }
+            },
+            "controller": "you",
+            "event": "land_played"
+          }
+        }
+      ],
       "color_identity": [
         "B",
         "G"
@@ -266510,11 +267758,6 @@
       "name": "Rendmaw, Creaking Nest",
       "oracle_text": "Menace, reach\nWhen Rendmaw enters and whenever you play a card with two or more card types, each player creates a tapped 2/2 black Bird creature token with flying. The tokens are goaded for the rest of the game. (They attack each combat if able and attack a player other than you if able.)",
       "power": 5,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Scarecrow"
@@ -274220,6 +275463,20 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "any_types": [
+              "Artifact",
+              "Land"
+            ],
+            "controller": "any"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Artifacts and lands enter tapped."
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -274230,11 +275487,6 @@
       "mana_cost": "{G}",
       "name": "Root Maze",
       "oracle_text": "Artifacts and lands enter tapped.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Enchantment"
@@ -280118,6 +281370,31 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "powerstone_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever a land enters, create a tapped Powerstone token.",
+          "trigger": {
+            "controller": "any",
+            "event": "permanent_enters",
+            "filter": {
+              "types": [
+                "Land"
+              ]
+            }
+          }
+        }
+      ],
       "color_identity": [
         "G",
         "R"
@@ -280134,11 +281411,6 @@
       "name": "Sarinth Greatwurm",
       "oracle_text": "Trample\nWhenever a land enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
       "power": 7,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Wurm"
@@ -281954,6 +283226,42 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "count": 1,
+              "destination": "battlefield",
+              "op": "search_library",
+              "player": "you",
+              "selector": {
+                "any_of": [
+                  {
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  {
+                    "subtypes": [
+                      "Cave"
+                    ]
+                  }
+                ]
+              },
+              "tapped": true
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, search your library for a basic land card or Cave card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "scampering_surveyor",
@@ -281961,11 +283269,6 @@
       "name": "Scampering Surveyor",
       "oracle_text": "When this creature enters, search your library for a basic land card or Cave card, put it onto the battlefield tapped, then shuffle.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Gnome"
@@ -282940,6 +284243,104 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "condition": {
+                    "cmp": ">",
+                    "left": {
+                      "minus": [
+                        {
+                          "max_count_of": {
+                            "objects": {
+                              "types": [
+                                "Land"
+                              ],
+                              "zone": "battlefield"
+                            },
+                            "player": "each_player"
+                          }
+                        },
+                        {
+                          "count": {
+                            "controller": {
+                              "binding": "each_player"
+                            },
+                            "types": [
+                              "Land"
+                            ],
+                            "zone": "battlefield"
+                          }
+                        }
+                      ]
+                    },
+                    "right": {
+                      "const": 0
+                    }
+                  },
+                  "op": "if",
+                  "then": [
+                    {
+                      "count": {
+                        "minus": [
+                          {
+                            "max_count_of": {
+                              "objects": {
+                                "types": [
+                                  "Land"
+                                ],
+                                "zone": "battlefield"
+                              },
+                              "player": "each_player"
+                            }
+                          },
+                          {
+                            "count": {
+                              "controller": {
+                                "binding": "each_player"
+                              },
+                              "types": [
+                                "Land"
+                              ],
+                              "zone": "battlefield"
+                            }
+                          }
+                        ]
+                      },
+                      "destination": "battlefield",
+                      "op": "search_library",
+                      "player": {
+                        "binding": "each_player"
+                      },
+                      "selector": {
+                        "supertypes": [
+                          "Basic"
+                        ],
+                        "types": [
+                          "Land"
+                        ]
+                      },
+                      "tapped": true
+                    }
+                  ]
+                }
+              ],
+              "op": "for_each_player",
+              "players": "each_player",
+              "starting_with": "you"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, puts those cards onto the battlefield tapped, then shuffles.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -282951,11 +284352,6 @@
       "name": "Scholarship Sponsor",
       "oracle_text": "When this creature enters, each player who controls fewer lands than the player who controls the most lands searches their library for a number of basic land cards less than or equal to the difference, puts those cards onto the battlefield tapped, then shuffles.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -283885,6 +285281,53 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "count": 1,
+              "destination": "battlefield",
+              "op": "search_library",
+              "player": "you",
+              "selector": {
+                "subtypes": [
+                  "Plains"
+                ],
+                "supertypes": [
+                  "Basic"
+                ],
+                "types": [
+                  "Land"
+                ]
+              },
+              "tapped": true
+            }
+          ],
+          "kind": "triggered",
+          "text": "Keen Sight — When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "condition": {
+              "cmp": ">",
+              "left": {
+                "max_count_of": {
+                  "objects": {
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "player": "each_opponent"
+                }
+              },
+              "right": {
+                "lands_you_control": true
+              }
+            },
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -283899,11 +285342,6 @@
       "name": "Scouting Hawk",
       "oracle_text": "Flying\nKeen Sight — When this creature enters, if an opponent controls more lands than you, search your library for a basic Plains card, put it onto the battlefield tapped, then shuffle.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Bird"
@@ -285622,6 +287060,59 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "exile",
+              "until_leaves": true
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "controller": "owner",
+              "objects": {
+                "controller": "any",
+                "exiled_with": "self",
+                "zone": "exile"
+              },
+              "op": "put_onto_battlefield"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -285635,11 +287126,6 @@
       "mana_cost": "{1}{W}",
       "name": "Seal Away",
       "oracle_text": "Flash\nWhen this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Enchantment"
@@ -295548,6 +297034,42 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 4
+              },
+              "objects": {
+                "target": "t1"
+              },
+              "op": "damage"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this creature enters, it deals 4 damage to target tapped creature an opponent controls.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -295562,11 +297084,6 @@
       "name": "Shuttle Crew",
       "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen this creature enters, it deals 4 damage to target tapped creature an opponent controls.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -297401,40 +298918,6 @@
       ]
     },
     {
-      "color_identity": [
-        "U"
-      ],
-      "colors": [
-        "U"
-      ],
-      "id": "silver_surfer_cosmic_voyager",
-      "keywords": [
-        "flash",
-        "flying"
-      ],
-      "mana_cost": "{4}{U}{U}",
-      "name": "Silver Surfer, Cosmic Voyager",
-      "oracle_text": "Flash\nFlying\nWhen Silver Surfer enters, exile any number of other target permanents you control. Return those cards to the battlefield under their owner's control at the beginning of the next end step. If a land enters this way, it enters tapped.",
-      "power": 5,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
-      "source": "auto",
-      "subtypes": [
-        "Alien",
-        "Hero"
-      ],
-      "supertypes": [
-        "Legendary"
-      ],
-      "toughness": 5,
-      "types": [
-        "Creature"
-      ]
-    },
-    {
       "abilities": [
         {
           "effects": [
@@ -298269,6 +299752,116 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "condition": {
+                "exists": {
+                  "binding": "exiled",
+                  "types": [
+                    "Land"
+                  ],
+                  "zone": "exile"
+                }
+              },
+              "effects": [
+                {
+                  "as": "exiled",
+                  "objects": {
+                    "any_types": [
+                      "Artifact",
+                      "Battle",
+                      "Creature",
+                      "Enchantment",
+                      "Land",
+                      "Planeswalker"
+                    ],
+                    "controller": "you",
+                    "count": 1,
+                    "random": true,
+                    "zone": "graveyard"
+                  },
+                  "op": "exile"
+                },
+                {
+                  "controller": "you",
+                  "objects": {
+                    "binding": "exiled",
+                    "zone": "exile"
+                  },
+                  "op": "copy_permanent",
+                  "tapped": true
+                }
+              ],
+              "op": "repeat_while",
+              "reset": [
+                "exiled"
+              ]
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever Sin enters or attacks, exile a permanent card from your graveyard at random, then create a tapped token that's a copy of that card. If the exiled card is a land card, repeat this process.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "condition": {
+                "exists": {
+                  "binding": "exiled",
+                  "types": [
+                    "Land"
+                  ],
+                  "zone": "exile"
+                }
+              },
+              "effects": [
+                {
+                  "as": "exiled",
+                  "objects": {
+                    "any_types": [
+                      "Artifact",
+                      "Battle",
+                      "Creature",
+                      "Enchantment",
+                      "Land",
+                      "Planeswalker"
+                    ],
+                    "controller": "you",
+                    "count": 1,
+                    "random": true,
+                    "zone": "graveyard"
+                  },
+                  "op": "exile"
+                },
+                {
+                  "controller": "you",
+                  "objects": {
+                    "binding": "exiled",
+                    "zone": "exile"
+                  },
+                  "op": "copy_permanent",
+                  "tapped": true
+                }
+              ],
+              "op": "repeat_while",
+              "reset": [
+                "exiled"
+              ]
+            }
+          ],
+          "kind": "triggered",
+          "text": "Whenever Sin enters or attacks, exile a permanent card from your graveyard at random, then create a tapped token that's a copy of that card. If the exiled card is a land card, repeat this process.",
+          "trigger": {
+            "event": "attacks",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "B",
         "G",
@@ -298287,11 +299880,6 @@
       "name": "Sin, Spira's Punishment",
       "oracle_text": "Flying\nWhenever Sin enters or attacks, exile a permanent card from your graveyard at random, then create a tapped token that's a copy of that card. If the exiled card is a land card, repeat this process.",
       "power": 7,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Leviathan",
@@ -302925,6 +304513,7 @@
       ]
     },
     {
+      "abilities": [],
       "color_identity": [
         "G"
       ],
@@ -302938,6 +304527,36 @@
       "power": 6,
       "replacements": [
         {
+          "amount": {
+            "sum": [
+              {
+                "const": 3
+              },
+              {
+                "times": [
+                  {
+                    "const": -1
+                  },
+                  {
+                    "x": true
+                  }
+                ]
+              }
+            ]
+          },
+          "counter": "stun",
+          "event": "self_enters_with_counters"
+        },
+        {
+          "condition": {
+            "cmp": "<=",
+            "left": {
+              "x": true
+            },
+            "right": {
+              "const": 2
+            }
+          },
           "event": "self_enters_tapped"
         }
       ],
@@ -307804,6 +309423,53 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "subtypes": [
+                      "Plains"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a Plains card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "Concealed Position — When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "condition": {
+              "cmp": ">",
+              "left": {
+                "max_count_of": {
+                  "objects": {
+                    "types": [
+                      "Land"
+                    ],
+                    "zone": "battlefield"
+                  },
+                  "player": "each_opponent"
+                }
+              },
+              "right": {
+                "lands_you_control": true
+              }
+            },
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -307819,11 +309485,6 @@
       "name": "Space Marine Scout",
       "oracle_text": "First strike, vigilance\nConcealed Position — When this creature enters, if an opponent controls more lands than you, you may search your library for a Plains card, put it onto the battlefield tapped, then shuffle.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Astartes",
@@ -309653,6 +311314,20 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "affects": {
+            "any_types": [
+              "Artifact",
+              "Creature"
+            ],
+            "controller": "opponent"
+          },
+          "effect": "enters_tapped",
+          "kind": "static",
+          "text": "Venom Blast — Artifacts and creatures your opponents control enter tapped."
+        }
+      ],
       "color_identity": [
         "U",
         "W"
@@ -309669,11 +311344,6 @@
       "name": "Spider-Woman, Stunning Savior",
       "oracle_text": "Flying\nVenom Blast — Artifacts and creatures your opponents control enter tapped.",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Spider",
@@ -312804,38 +314474,6 @@
       ]
     },
     {
-      "color_identity": [
-        "G",
-        "R"
-      ],
-      "colors": [
-        "G",
-        "R"
-      ],
-      "id": "stangg_echo_warrior",
-      "mana_cost": "{2}{R}{G}",
-      "name": "Stangg, Echo Warrior",
-      "oracle_text": "Whenever Stangg attacks, create Stangg Twin, a legendary 3/4 red and green Human Warrior creature token. It enters tapped and attacking. For each Aura and Equipment attached to Stangg, create a token that's a copy of it attached to Stangg Twin. Sacrifice all tokens created this way at the beginning of the next end step.",
-      "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
-      "source": "auto",
-      "subtypes": [
-        "Human",
-        "Warrior"
-      ],
-      "supertypes": [
-        "Legendary"
-      ],
-      "toughness": 4,
-      "types": [
-        "Creature"
-      ]
-    },
-    {
       "abilities": [
         {
           "effects": [
@@ -315215,6 +316853,26 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 1
+              },
+              "op": "create_token",
+              "tapped": true,
+              "token": "powerstone_token"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, create a tapped Powerstone token.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [],
       "colors": [],
       "id": "stone_retrieval_unit",
@@ -315222,11 +316880,6 @@
       "name": "Stone Retrieval Unit",
       "oracle_text": "When this creature enters, create a tapped Powerstone token. (It's an artifact with \"{T}: Add {C}. This mana can't be spent to cast a nonartifact spell.\")",
       "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Construct"
@@ -321977,6 +323630,59 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "exile",
+              "until_leaves": true
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        },
+        {
+          "effects": [
+            {
+              "controller": "owner",
+              "objects": {
+                "controller": "any",
+                "exiled_with": "self",
+                "zone": "exile"
+              },
+              "op": "put_onto_battlefield"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
+          "trigger": {
+            "event": "leaves_battlefield",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -321990,11 +323696,6 @@
       "mana_cost": "{1}{W}",
       "name": "Super Villain Lockup",
       "oracle_text": "Flash\nWhen this enchantment enters, exile target tapped creature an opponent controls until this enchantment leaves the battlefield.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "types": [
         "Enchantment"
@@ -322751,6 +324452,40 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "objects": {
+                "target": "t1"
+              },
+              "op": "return_to_hand"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "optional": true,
+              "selector": {
+                "controller": "any",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When this creature enters, you may return target tapped creature to its owner's hand.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "U"
       ],
@@ -322762,11 +324497,6 @@
       "name": "Surrakar Banisher",
       "oracle_text": "When this creature enters, you may return target tapped creature to its owner's hand.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Surrakar"
@@ -343343,6 +345073,42 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "amount": {
+                "const": 4
+              },
+              "objects": {
+                "target": "t1"
+              },
+              "op": "damage"
+            }
+          ],
+          "kind": "triggered",
+          "targets": [
+            {
+              "count": 1,
+              "id": "t1",
+              "kind": "permanent",
+              "selector": {
+                "controller": "opponent",
+                "tapped": true,
+                "types": [
+                  "Creature"
+                ],
+                "zone": "battlefield"
+              }
+            }
+          ],
+          "text": "When The Wasp enters, she deals 4 damage to target tapped creature an opponent controls.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "W"
       ],
@@ -343357,11 +345123,6 @@
       "name": "The Wasp, Janet Van Dyne",
       "oracle_text": "Flying (This creature can't be blocked except by creatures with flying or reach.)\nWhen The Wasp enters, she deals 4 damage to target tapped creature an opponent controls.",
       "power": 1,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Human",
@@ -363517,27 +365278,6 @@
       ]
     },
     {
-      "color_identity": [
-        "R"
-      ],
-      "colors": [
-        "R"
-      ],
-      "id": "uphill_battle",
-      "mana_cost": "{2}{R}",
-      "name": "Uphill Battle",
-      "oracle_text": "Creatures played by your opponents enter tapped.",
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
-      "source": "auto",
-      "types": [
-        "Enchantment"
-      ]
-    },
-    {
       "abilities": [
         {
           "affects_player": "any",
@@ -369373,7 +371113,14 @@
       "oracle_text": "You may have this land enter tapped as a copy of any land on the battlefield.",
       "replacements": [
         {
-          "event": "self_enters_tapped"
+          "copying": {
+            "types": [
+              "Land"
+            ],
+            "zone": "battlefield"
+          },
+          "event": "self_enters_as_copy",
+          "tapped": true
         }
       ],
       "source": "auto",
@@ -381431,6 +383178,39 @@
       ]
     },
     {
+      "abilities": [
+        {
+          "effects": [
+            {
+              "effects": [
+                {
+                  "count": 1,
+                  "destination": "battlefield",
+                  "op": "search_library",
+                  "player": "you",
+                  "selector": {
+                    "supertypes": [
+                      "Basic"
+                    ],
+                    "types": [
+                      "Land"
+                    ]
+                  },
+                  "tapped": true
+                }
+              ],
+              "op": "may",
+              "prompt": "Search your library for a basic land card?"
+            }
+          ],
+          "kind": "triggered",
+          "text": "When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "trigger": {
+            "event": "self_enters",
+            "source": "self"
+          }
+        }
+      ],
       "color_identity": [
         "G"
       ],
@@ -381442,11 +383222,6 @@
       "name": "Wild Wanderer",
       "oracle_text": "When this creature enters, you may search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
       "power": 3,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
       "source": "auto",
       "subtypes": [
         "Elf",
@@ -388858,35 +390633,6 @@
       ],
       "types": [
         "Land"
-      ]
-    },
-    {
-      "color_identity": [
-        "G"
-      ],
-      "colors": [
-        "G"
-      ],
-      "id": "yavimaya_dryad",
-      "keywords": [
-        "forestwalk"
-      ],
-      "mana_cost": "{1}{G}{G}",
-      "name": "Yavimaya Dryad",
-      "oracle_text": "Forestwalk (This creature can't be blocked as long as defending player controls a Forest.)\nWhen this creature enters, you may search your library for a Forest card, put it onto the battlefield tapped under target player's control, then shuffle.",
-      "power": 2,
-      "replacements": [
-        {
-          "event": "self_enters_tapped"
-        }
-      ],
-      "source": "auto",
-      "subtypes": [
-        "Dryad"
-      ],
-      "toughness": 1,
-      "types": [
-        "Creature"
       ]
     },
     {

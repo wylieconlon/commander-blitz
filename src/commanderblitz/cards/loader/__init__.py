@@ -1753,6 +1753,12 @@ def compile_card(model: CardModel, *, source: str = "") -> CardDef:
                     f"{where}.replacements[{i}]: 'duration' is read only by "
                     f"'self_enters_as_copy', not by {replacement.event!r}"
                 )
+            if replacement.tapped:
+                raise DslError(
+                    f"{where}.replacements[{i}]: 'tapped' is read only by "
+                    f"'self_enters_as_copy' -- {replacement.event!r} that enters "
+                    f"tapped is a 'self_enters_tapped'"
+                )
         if replacement.event == "self_enters_replaced":
             # The price, which is the whole clause: "you may **discard a land
             # card** instead". Required, because this replacement's declined

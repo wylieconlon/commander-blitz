@@ -100,7 +100,6 @@ _LIGATURES = str.maketrans(
 )
 
 _REMINDER = re.compile(r"\([^()]*\)")
-_ENTERS_TAPPED = re.compile(r"\benters?\b[^.]*\btapped\b", re.I)
 
 #: A tap-for-mana ability, capturing whatever the cost says *before* the ``{T}``.
 #: That prefix is the whole point: ``{1}, {T}: Add {G}{U}`` is a Signet, and
@@ -1011,6 +1010,26 @@ def _activation_condition(tail: str) -> dict | None:
     }
 
 
+def itself_enters_tapped(line: str, name: str) -> bool:
+    """Whether a printed line says that the card it is printed on enters tapped.
+
+    The subject is the test: "this land", the card's own name, or the "it" of a
+    shock land's "If you don't, it enters tapped". "Enters" and "tapped" sharing
+    a sentence is not enough. Primeval Titan "enters or attacks" and puts lands
+    onto the battlefield tapped, Seal Away exiles a tapped creature, and Kismet
+    taps what opponents play. None of the three enters tapped itself.
+    """
+    own_names = {name, name.split(" // ")[0], name.split(",")[0]} - {""}
+    subjects = "|".join([r"this \w+", *(re.escape(own) for own in sorted(own_names))])
+    return bool(
+        re.search(
+            rf"(?:\b(?:{subjects})|\bif you don't, it) enters (?:the battlefield )?tapped\b",
+            _REMINDER.sub("", line),
+            re.I,
+        )
+    )
+
+
 def _enters_tapped(facts: CardFacts, types: list[str]) -> tuple[list[dict], list[str], set[str]]:
     """The one replacement effect worth generating.
 
@@ -1022,7 +1041,7 @@ def _enters_tapped(facts: CardFacts, types: list[str]) -> tuple[list[dict], list
     """
     if not any(t in _PERMANENT_TYPE_NAMES for t in types):
         return [], [], set()
-    lines = [ln for ln in facts.oracle_text.split("\n") if _ENTERS_TAPPED.search(ln)]
+    lines = [ln for ln in facts.oracle_text.split("\n") if itself_enters_tapped(ln, facts.name)]
     if not lines:
         return [], [], set()
 

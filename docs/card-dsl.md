@@ -4057,6 +4057,11 @@ permanent enters none (Phyrexian Metamorph). `end_of_turn` is Cursed Mirror's
 copy is `clear_until_eot`'s timed form, and after cleanup the permanent is its
 own printed card again.
 
+`"tapped": true` is Vesuva's "you may have this land enter **tapped** as a copy".
+It taps the permanent only when the copy is chosen, so a declined Vesuva enters
+untapped. The near miss is a `self_enters_tapped` beside the copy, which taps it
+either way.
+
 `except_` is the copy exception, 707.9b. Dack's Duplicate's "…except it has
 haste and dethrone" is `{"add_keywords": ["haste", "dethrone"]}`. The keywords go
 on `GameObject.copying_keywords`, which `GameState.card_of` writes into the

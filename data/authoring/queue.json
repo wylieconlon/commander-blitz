@@ -146,7 +146,7 @@
       "name": "Aang and Katara",
       "reason": "",
       "scryfall_id": "f333ea01-124f-4125-87ab-609be40e774c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -7696,7 +7696,7 @@
       "name": "Amulet of Vigor",
       "reason": "",
       "scryfall_id": "0790fb8c-7ff3-4681-a2c0-f16642f4f94b",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -11246,7 +11246,7 @@
       "name": "Arboreal Grazer",
       "reason": "",
       "scryfall_id": "6d00ced6-7ba3-4d78-a680-9d3211704ca2",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -13086,7 +13086,7 @@
       "name": "Argothian Opportunist",
       "reason": "",
       "scryfall_id": "2e0287d5-81f1-499c-9671-27796f824f33",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -27596,7 +27596,7 @@
       "name": "Blind Obedience",
       "reason": "",
       "scryfall_id": "8a9bba57-57cf-4354-bc19-c8f40c8db12e",
-      "source": "template:extort",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -38746,7 +38746,7 @@
       "name": "Callidus Assassin",
       "reason": "",
       "scryfall_id": "18a5e38a-6c8c-427f-9143-59212e711f1c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -47826,7 +47826,7 @@
       "name": "Claim Jumper",
       "reason": "",
       "scryfall_id": "11bda4c5-099f-489e-b64b-f4719241cf9d",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -63736,8 +63736,8 @@
       "name": "Deadeye Harpooner",
       "reason": "",
       "scryfall_id": "a018decf-25e1-45fc-be7d-2523dcfb7a4c",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Deadeye Navigator": {
@@ -65506,7 +65506,7 @@
       "name": "Deep Gnome Terramancer",
       "reason": "",
       "scryfall_id": "bd826736-f59d-41b5-8a44-e2fa6a8a0b49",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -80126,7 +80126,7 @@
       "name": "Echoing Deeps",
       "reason": "",
       "scryfall_id": "6f80b450-70fe-4148-a7ce-1463c4c7b28c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -83046,7 +83046,7 @@
       "name": "Elvish Pioneer",
       "reason": "",
       "scryfall_id": "88244522-1cf3-40a6-9ff7-bb78f2151b60",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -100896,8 +100896,8 @@
       "name": "Foot Ninjas",
       "reason": "",
       "scryfall_id": "abb1ab9c-b067-4b75-8e5b-a893b7948df1",
-      "source": "template:etb:^you gain (?P<n>\\d+|a|an|one|two|three|f",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Foot Soldiers": {
@@ -104086,7 +104086,7 @@
       "name": "Frozen Aether",
       "reason": "",
       "scryfall_id": "a1769da6-e38a-48dd-80c5-fb7863ba718e",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -118436,7 +118436,7 @@
       "name": "Great Desert Prospector",
       "reason": "",
       "scryfall_id": "dc83d586-bf46-437f-a5a3-996bd62d5866",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -122386,7 +122386,7 @@
       "name": "H.E.R.B.I.E. Scout Unit",
       "reason": "",
       "scryfall_id": "3496d0d4-3fab-4ea4-8986-afe5a7155ec6",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -122466,7 +122466,7 @@
       "name": "HYDRA Troopers",
       "reason": "",
       "scryfall_id": "40c202f1-6e0d-42f4-a41e-e0be3362d585",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -127506,7 +127506,7 @@
       "name": "Henchbots",
       "reason": "",
       "scryfall_id": "d77aa46e-fa57-4427-b0a3-0a957dc994dc",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -136416,7 +136416,7 @@
       "name": "Imposing Sovereign",
       "reason": "",
       "scryfall_id": "0f672328-3361-498e-a9f4-2d8e69a8b072",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -147766,7 +147766,7 @@
       "name": "Kari Zev, Skyship Raider",
       "reason": "",
       "scryfall_id": "48765efe-bcb5-4a15-acd0-607ead64ae6d",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -151046,7 +151046,7 @@
       "name": "Kinjalli's Sunwing",
       "reason": "",
       "scryfall_id": "04421508-b5ac-4466-9f77-dfef478d3cc2",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -151446,7 +151446,7 @@
       "name": "Kismet",
       "reason": "",
       "scryfall_id": "d18d53f6-4cec-4c91-a507-39038d300b00",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -152966,7 +152966,7 @@
       "name": "Koilos Roc",
       "reason": "",
       "scryfall_id": "ebdbcb87-c6ea-477f-a560-c175d99e21b8",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -153306,7 +153306,7 @@
       "name": "Kor Cartographer",
       "reason": "",
       "scryfall_id": "4fb7a3ad-dfe8-4d6a-9f2c-2c0f1975ea99",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -157356,7 +157356,7 @@
       "name": "Lazotep Archway",
       "reason": "",
       "scryfall_id": "df054f6d-1aa1-4b67-ab8d-6c86fc680f51",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -161636,7 +161636,7 @@
       "name": "Living Laser",
       "reason": "",
       "scryfall_id": "595ee0b4-393f-4bda-bcb4-f0fa43cf7ed2",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -162786,7 +162786,7 @@
       "name": "Long-Bodied Grey Dog",
       "reason": "",
       "scryfall_id": "d1a1e520-1fe2-4529-8afb-c187bb80da3c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -164046,7 +164046,7 @@
       "name": "Loxodon Gatekeeper",
       "reason": "",
       "scryfall_id": "63ca41b6-a4ed-4cb6-84b8-64d3f6505140",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -164346,7 +164346,7 @@
       "name": "Loyal Warhound",
       "reason": "",
       "scryfall_id": "1d01ce54-3f64-465e-835a-27c55753926b",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -180156,7 +180156,7 @@
       "name": "Momo, Rambunctious Rascal",
       "reason": "",
       "scryfall_id": "1ce491a2-bb43-48fc-acc7-273bc7f418d5",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -188436,7 +188436,7 @@
       "name": "Nick Fury, Spymaster",
       "reason": "",
       "scryfall_id": "169b6c86-60f2-462b-877f-481354ef2d20",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -194226,7 +194226,7 @@
       "name": "Old-Growth Dryads",
       "reason": "",
       "scryfall_id": "06458882-94c8-4d92-a21c-955e9d70f0d4",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -194946,7 +194946,7 @@
       "name": "Ondu Giant",
       "reason": "",
       "scryfall_id": "3af65ef1-d4e4-4fdb-819f-a0dbe7b62376",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -196006,7 +196006,7 @@
       "name": "Orb of Dreams",
       "reason": "",
       "scryfall_id": "5fbe52a3-f85e-4b3a-a345-413b64d69c49",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -201586,7 +201586,7 @@
       "name": "Peerless Ropemaster",
       "reason": "",
       "scryfall_id": "ae044509-2f31-4506-a124-0e445b7181a2",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -209556,7 +209556,7 @@
       "name": "Primeval Herald",
       "reason": "",
       "scryfall_id": "8e32d87c-99c9-4ba3-9d57-e36b6263e815",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -209606,7 +209606,7 @@
       "name": "Primeval Titan",
       "reason": "",
       "scryfall_id": "972dfe0d-1f8a-4e18-bcd8-c1ff6266c01a",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -210166,7 +210166,7 @@
       "name": "Prized Amalgam",
       "reason": "",
       "scryfall_id": "54fc296a-6479-42ca-b0a8-c14b3ded1cec",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -214826,7 +214826,7 @@
       "name": "Quirion Trailblazer",
       "reason": "",
       "scryfall_id": "c2b258c1-5fb4-4072-bb32-ad364df1874a",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -222746,7 +222746,7 @@
       "name": "Rendmaw, Creaking Nest",
       "reason": "",
       "scryfall_id": "4dc2d415-fdf7-4f2d-95d0-a793ffc26491",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -229826,7 +229826,7 @@
       "name": "Root Maze",
       "reason": "",
       "scryfall_id": "727c757a-2ae5-45fd-9832-646a355a5710",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -236036,7 +236036,7 @@
       "name": "Sarinth Greatwurm",
       "reason": "",
       "scryfall_id": "8659b228-67e9-4cf6-be90-810d0393720a",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -237516,7 +237516,7 @@
       "name": "Scampering Surveyor",
       "reason": "",
       "scryfall_id": "afcb2a90-d4c0-4c83-8ee7-2ac3a23b4402",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -238286,7 +238286,7 @@
       "name": "Scholarship Sponsor",
       "reason": "",
       "scryfall_id": "8fe7b44e-c47c-4180-b255-171f7dea2607",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -239056,7 +239056,7 @@
       "name": "Scouting Hawk",
       "reason": "",
       "scryfall_id": "bce2209e-7a5c-4394-876c-e0f68cfba9ca",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -240396,7 +240396,7 @@
       "name": "Seal Away",
       "reason": "",
       "scryfall_id": "8f8d6588-671d-4eb3-874f-f7139da2e05a",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -248756,7 +248756,7 @@
       "name": "Shuttle Crew",
       "reason": "",
       "scryfall_id": "f5174a37-fbc7-4dbd-a5c2-e2f256ea7a6c",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -250416,8 +250416,8 @@
       "name": "Silver Surfer, Cosmic Voyager",
       "reason": "",
       "scryfall_id": "4f200c66-2356-4aec-978b-6bb509a3d885",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Silver Surfer, Galactus's Herald": {
@@ -251066,7 +251066,7 @@
       "name": "Sin, Spira's Punishment",
       "reason": "",
       "scryfall_id": "075dd582-61b7-45e9-9dcf-0b544b733e61",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -255386,7 +255386,7 @@
       "name": "Slumbering Trudge",
       "reason": "",
       "scryfall_id": "3a925370-58ac-4181-9acc-db7b0e0abf17",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -259606,7 +259606,7 @@
       "name": "Space Marine Scout",
       "reason": "",
       "scryfall_id": "1d7c6801-2c75-435c-a16b-a30b8c3a6be2",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -261856,7 +261856,7 @@
       "name": "Spider-Woman, Stunning Savior",
       "reason": "",
       "scryfall_id": "4d502370-a5d9-41b6-a1d3-fa9626b4fc8b",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -265536,8 +265536,8 @@
       "name": "Stangg, Echo Warrior",
       "reason": "",
       "scryfall_id": "7722a9a1-2ff9-4a39-b56e-c7eef2ff9dcd",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Star Athlete": {
@@ -268246,7 +268246,7 @@
       "name": "Stone Retrieval Unit",
       "reason": "",
       "scryfall_id": "e8a36d1f-f6cc-4962-9ad6-589f7b3e5f95",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -273346,7 +273346,7 @@
       "name": "Super Villain Lockup",
       "reason": "",
       "scryfall_id": "1af5a1ca-3d11-45e3-ba12-c455c5a7fea1",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -274006,7 +274006,7 @@
       "name": "Surrakar Banisher",
       "reason": "",
       "scryfall_id": "27e88b32-ba7a-4a40-bbe6-903303079570",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -286286,7 +286286,7 @@
       "name": "The Wasp, Janet Van Dyne",
       "reason": "",
       "scryfall_id": "cd009478-6df9-4ebc-b0a4-0c50da82ad11",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -302776,8 +302776,8 @@
       "name": "Uphill Battle",
       "reason": "",
       "scryfall_id": "73fa3455-3ba0-41ad-aefd-40f183aed2a6",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Upriser Renegade": {
@@ -307186,7 +307186,7 @@
       "name": "Vesuva",
       "reason": "",
       "scryfall_id": "2671eaa1-e6d5-4b70-a36c-3c7765695f1b",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -319096,7 +319096,7 @@
       "name": "Wild Wanderer",
       "reason": "",
       "scryfall_id": "0d20e020-30e1-4deb-8dfc-4c5fe056193d",
-      "source": "template:proxy:complete",
+      "source": "agent",
       "status": "done",
       "wanted": false
     },
@@ -324526,8 +324526,8 @@
       "name": "Yavimaya Dryad",
       "reason": "",
       "scryfall_id": "9807f9a8-a994-4fb2-ad33-3d80d9702bfe",
-      "source": "template:proxy:complete",
-      "status": "done",
+      "source": "",
+      "status": "pending",
       "wanted": false
     },
     "Yavimaya Elder": {
